@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 196" fill="none">
+  <title>Fountain pen and a stroke of cobalt ink</title>
+  <!-- The line comes back to the nib after a broad turn and a finer upstroke. -->
+  <g fill="#1857C8">
+    <path d="M4 167C47 151 91 124 92 137C93 144 32 178 52 177C77 176 127 131 131 141C134 146 112 157 114 160C115 163 137 149 154 149C135 151 118 165 112 163C104 161 129 143 124 144C108 148 68 184 48 181C30 178 86 142 85 139C82 137 41 155 4 167Z"/>
+    <path d="M11 163Q54 146 72 136Q41 152 11 163M53 182Q70 180 96 161Q70 182 53 182M116 157q7-7 14-16q2 3-14 16M117 164Q134 155 146 152Q134 154 117 164"/>
+    <path d="M48 175C55 166 95 144 91 136C99 143 55 167 48 175M36 156Q67 140 84 138Q71 140 36 156M108 161q3 4 11-1q-9 8-11 1"/>
+    <path d="M27 184q4-2 4 0q-1 2-4 0M97 137q2-1 2 1q-2 1-2-1M106 178q1-1 2 0q-1 2-2 0"/>
+  </g>
+  <g transform="translate(154 149) rotate(-32)" stroke="#15202c" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Split nib, shoulders and breather hole -->
+    <path fill="#fbfbfa" stroke-width="1.5" d="M.6.1Q22-4.5 35-14.6L57-10.2V10.6L36 14.4Q21 4.4.6.1Z"/>
+    <path fill="#cfdbed" stroke="none" d="M2 .2Q25 4 37 12L57 8V4L36.2 8.8Q23 2 2 .2"/>
+    <path d="M.5 0L26.7.15M23.2-5.2Q29-6.8 36-11L50-8M21 4.2Q31 7.8 36 10.8L53 7.5M37-11Q40-5 48-5M37 10Q40 5 50 4.5" stroke-width="1.1"/>
+    <path d="M31 0Q36-1.6 38.6-4L46 0L38.6 4Q36 1.2 31 0Z" stroke-width=".85"/>
+    <path fill="#1857c8" stroke="none" d="M35 0l4-2 4 2-4 2Z"/>
+    <circle cx="27" r="1.9" fill="#15202c"/>
+    <path d="M2 0L13 1.5M44-10L49-7M47-10L52-7M50-10L55-7M45 10L50 7M48 10L54 7M53 10L56 8" stroke-width=".9"/>
+    <!-- Turned barrel -->
+    <path fill="#15202c" stroke-width="1.5" d="M54-13Q56-15 59-12Q75-10 88-15L94-16L101-16Q179-16.8 228-11.8L236-10Q244-5 242 3Q241.6 9 236 10.6Q196 17 99 16L89 15Q71 11 59 12.3Q54 15 54 12Z"/>
+    <path fill="#1857c8" stroke="none" d="M100-13Q196-15 232-10L234-6Q162-9 100-5Z"/>
+    <path fill="#fbfbfa" stroke="none" d="M62-9Q71-8 84-10Q71-5 62-7ZM61 8Q77 6 86 11Q80 9 61 8M104-11Q179-13 218-10Q175-11 104-8ZM111-6Q147-8 184-7Q143-7 111-6M103 11Q196 14 224 8Q197 14 104 12Z"/>
+    <g stroke="#fbfbfa" stroke-width="1.2">
+      <path d="M57-11Q60-1 57 11M87-12Q90 .5 87 13M91-14Q95 0 91 14M99-14Q102 0 99 14M229-10Q233 0 229 10M233-9Q237 0 233 9"/>
+      <path stroke-width="3.2" d="M95-14.3Q98 0 95 14.4"/>
+      <path stroke-width=".65" d="M68-5L82-6M63 5L75 6M135 8Q172 10 216 7M135-3Q169-5 195-5M183-9L225-7"/>
+    </g>
+    <path stroke-width=".86" d="M108-17.5Q173-17.9 214-14.2M179 16Q209 15.4 226 13.6M61 14L76 14.3M88 16L100 17"/>
+  </g>
+</svg>

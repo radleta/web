@@ -1,0 +1,19 @@
+<section id="posts" class="articles" tabindex="-1" aria-labelledby="posts-title">
+  <header id="-whats-next">
+    <h2 id="posts-title">Posts</h2>
+    <a class="more" href="{{ '/posts' | relative_url }}">All posts</a>
+  </header>
+  {% for post in site.posts limit: 3 %}
+    {% if forloop.index == 2 %}<div class="also">{% endif %}
+    <article{% if forloop.first %} class="lead"{% endif %}>
+      <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+      <h3><a href="{{ post.url | relative_url }}">{{ post.title | markdownify | strip_html | strip | escape_once }}</a></h3>
+      {% if forloop.first %}
+        {% comment %}Use the first line of the summary, including posts with a separate TL;DR label.{% endcomment %}
+        {% assign excerpt = post.excerpt | strip_html | strip | remove_first: 'TL;DR:' | strip | newline_to_br | split: '<br />' | first | strip %}
+        {% if excerpt != empty %}<p>{{ excerpt | truncatewords: 38 | escape_once }}</p>{% endif %}
+      {% endif %}
+    </article>
+    {% if forloop.last and forloop.length > 1 %}</div>{% endif %}
+  {% endfor %}
+</section>

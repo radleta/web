@@ -1,0 +1,18 @@
+<section class="notes" id="recent" tabindex="-1" aria-labelledby="notes-title">
+  <header id="-explore-more">
+    <img class="pen" src="{{ assets }}/pen.svg" width="388" height="196" alt="">
+    <h2 id="notes-title">Recent Notes</h2>
+    <a class="more" href="{{ '/notes' | relative_url }}">All notes</a>
+  </header>
+  {% assign notes = site.notes | sort: 'date' | reverse %}
+  {% if notes.size > 0 %}
+    <ol>
+      {% for note in notes limit: 3 %}
+        <li>
+          <a href="{{ note.url | relative_url }}">{{ note.title | markdownify | strip_html | strip | escape_once }}</a>
+          <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%b %-d, %Y' }}</time>
+        </li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+</section>

@@ -1,0 +1,30 @@
+{% assign job = site.data.resume.work | first %}
+{% assign pdf = site.data.downloads.adleta_richard_resume_condensed.formats | where: 'format', 'pdf' | first %}
+<section id="resume" class="feature" tabindex="-1" aria-labelledby="resume-title">
+  <h2 id="resume-title">
+    <a id="-what-i-do" href="https://resume.richardadleta.com/">Interactive resume
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg>
+    </a>
+  </h2>
+  <nav aria-label="Resume sections and PDF">
+    <a href="{{ '/resume/full' | relative_url }}#experience">Experience</a>
+    <a href="{{ '/resume/full' | relative_url }}#projects">Projects</a>
+    <a href="{{ '/resume/full' | relative_url }}#skills">Skills</a>
+    {% if pdf.path %}
+      <a href="{{ pdf.path | relative_url }}" aria-label="Condensed PDF">
+        <span><span class="pdf-label">Condensed </span>PDF</span>
+        <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M5 8l4 4 4-4M3 15h12"/></svg>
+      </a>
+    {% endif %}
+  </nav>
+  <div class="folio" aria-hidden="true">
+    <div class="sheet">
+      <div class="byline">{{ page.display_name | escape }}{% include home/rca.svg %}</div>
+      <div class="occupation">{{ page.title | escape }}</div>
+      {% if job %}
+        <div class="chapter">Experience</div>
+        <div class="job">{{ job.position | escape }} <span>{{ job.name | escape }}</span></div>
+      {% endif %}
+    </div>
+  </div>
+</section>

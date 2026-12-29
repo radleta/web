@@ -1,29 +1,114 @@
 ---
-layout: archive
 ---
-{%- comment -%} Replaces the theme's home layout: the theme lists recent posts under the content; here recent notes and posts sit in a panel beside it {%- endcomment %}
-<div class="home">
-  <div class="home__main">
-    {{ content }}
-  </div>
-  <aside class="home__panel">
-    <h2 class="archive__subtitle">Recent Notes</h2>
-    {%- assign notes = site.notes | sort: "date" | reverse %}
-    {%- for note in notes limit: 3 %}
-    <div class="list__item">
-      <h3 class="archive__item-title"><a href="{{ note.url | relative_url }}">{{ note.title | markdownify | remove: "<p>" | remove: "</p>" | strip }}</a></h3>
-      <p class="page__meta"><span class="page__meta-date"><i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i> <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: "%B %-d, %Y" }}</time></span></p>
-    </div>
-    {%- endfor %}
-    <p class="home__more"><a href="{{ '/notes' | relative_url }}">All notes</a></p>
+<!doctype html>
+<html lang="{{ site.locale | default: 'en' | replace: '_', '-' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  {% unless site.atom_feed.hide %}
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} Feed" href="{{ '/feed.xml' | relative_url }}">
+  {% endunless %}
+  {% include head/custom.html %}
+  {% assign assets = '/assets/home' | relative_url %}
+  <link rel="icon" type="image/svg+xml" href="{{ assets }}/r3.svg">
+  <link rel="preload" as="font" type="font/woff2" href="{{ assets }}/type/newsreader-display.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ assets }}/type/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="{{ assets }}/home.css">
+  <link rel="modulepreload" href="{{ assets }}/strokes.js">
+  <link rel="modulepreload" href="{{ assets }}/water.js">
+  <link rel="modulepreload" href="{{ assets }}/paint.js">
+  <script>
+    // Reserve the first visit for the brush. A late or blocked script must never hide the page.
+    try {
+      if (!location.hash && !sessionStorage.getItem('rca.visited') &&
+          !sessionStorage.getItem('rca.paused') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const reveal = () => document.documentElement.classList.remove('preparing');
+        document.documentElement.classList.add('preparing');
+        setTimeout(reveal, 750);
+        for (const event of ['keydown', 'pointerdown', 'wheel', 'scroll']) {
+          window.addEventListener(event, reveal, { once: true, passive: true });
+        }
+      }
+      sessionStorage.setItem('rca.visited', '1');
+    } catch { /* Without tab storage, open directly on the welcome. */ }
+  </script>
+  <script type="module" src="{{ assets }}/signature.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="veil" aria-hidden="true" hidden></div>
+  <button type="button" id="skip" hidden>Skip intro
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+  </button>
+  <div class="paper" id="top" tabindex="-1">
+    <header class="mast">
+      <nav aria-label="Main">
+        <a aria-current="page" href="#top">Home</a>
+        <a href="#recent">Notes</a>
+        <a href="#posts">Posts</a>
+        <a href="#resume">Resume</a>
+        <a href="#about">About</a>
+      </nav>
+      <button type="button" id="motion" aria-label="Pause signature motion" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path class="pause" d="M9.5 8.3v7.4m5-7.4v7.4"/>
+          <path class="play" d="M10 8.3 16 12l-6 3.7z"/>
+        </svg>
+      </button>
+    </header>
 
-    <h2 class="archive__subtitle">Recent Posts</h2>
-    {%- for post in site.posts limit: 3 %}
-    <div class="list__item">
-      <h3 class="archive__item-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p class="page__meta"><span class="page__meta-date"><i class="far fa-fw fa-calendar-alt" aria-hidden="true"></i> <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></span></p>
-    </div>
-    {%- endfor %}
-    <p class="home__more"><a href="{{ '/posts' | relative_url }}">All posts</a></p>
-  </aside>
-</div>
+    <main id="main" tabindex="-1">
+      <div class="spread">
+        <div class="stage">
+          <button id="emblem" type="button" disabled aria-label="{{ page.display_name }}’s RCA signature">
+            <span id="ink" aria-hidden="true">{% include home/rca.svg %}</span>
+            <canvas id="light" aria-hidden="true"></canvas>
+            <canvas id="drawing" aria-hidden="true"></canvas>
+          </button>
+        </div>
+        <div class="title">
+          <h1>{{ page.display_name | escape }}</h1>
+          <p class="role"><span>{{ page.title | escape | replace: ' &amp; ', '</span> <span>&amp; ' }}</span></p>
+        </div>
+        <section class="bio" aria-labelledby="-welcome-to-my-professional-portfolio">
+          <div class="photo">
+            <img src="{{ site.author.avatar | relative_url }}" width="800" height="600" alt="{{ site.author.name | escape }}">
+          </div>
+          <span class="caption">{{ site.author.location | escape }}</span>
+          {{ content }}
+        </section>
+        {% include home/notes.html %}
+      </div>
+      {% include home/posts.html %}
+      {% include home/resume.html %}
+      <section class="about" id="about" tabindex="-1" aria-labelledby="about-title">
+        <div>
+          <h2 id="about-title">About me</h2>
+          <p>I love turning <em>ideas</em> into things <em>people use.</em></p>
+          <a class="more" href="{{ '/about' | relative_url }}">More about me
+            <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg>
+          </a>
+        </div>
+        <img class="river" src="{{ assets }}/river.svg" width="780" height="375" alt="" loading="lazy">
+      </section>
+    </main>
+
+    <footer class="end">
+      <span>{{ page.display_name | escape }}</span>
+      <nav aria-label="Profile links">
+        <a href="{{ '/about' | relative_url }}">About</a>
+        {% for link in site.author.links %}
+          {% if link.label == 'GitHub' or link.label == 'LinkedIn' %}
+            <a href="{{ link.url | escape }}">{{ link.label }}</a>
+          {% endif %}
+        {% endfor %}
+        <a href="#top">Back to top
+          <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3m-5 5 5-5 5 5"/></svg>
+        </a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
