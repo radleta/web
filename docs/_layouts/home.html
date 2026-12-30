@@ -44,11 +44,9 @@
   <div class="paper" id="top" tabindex="-1">
     <header class="mast">
       <nav aria-label="Main">
-        <a aria-current="page" href="#top">Home</a>
-        <a href="#recent">Notes</a>
-        <a href="#posts">Posts</a>
-        <a href="#resume">Resume</a>
-        <a href="#about">About</a>
+        {% for link in site.data.navigation.main %}
+          <a href="{{ link.url | relative_url | escape }}"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {% endfor %}
       </nav>
       <button type="button" id="motion" aria-label="Pause signature motion" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true">
