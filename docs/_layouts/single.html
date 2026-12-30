@@ -1,0 +1,49 @@
+---
+layout: site
+---
+{% assign section = page.url | split: '/' | slice: 1 | first %}
+{% assign section_path = section | prepend: '/' %}
+{% assign section_title = section | capitalize %}
+{% assign is_story = false %}
+{% if page.collection == 'posts' or page.collection == 'notes' %}{% assign is_story = true %}{% endif %}
+<main id="main" tabindex="-1">
+  <article class="story{% if page.classes == 'wide' %} wide{% endif %}">
+    <header class="subject">
+      <div>
+        {% if is_story or page.collection == 'resume' %}
+          <a href="{{ section_path | relative_url }}" class="up">← All {{ section_title | downcase }}{% if section == 'resume' %} formats{% endif %}</a>
+        {% endif %}
+        <h1 id="page-title">{{ page.title | markdownify | strip_html | strip | escape_once }}</h1>
+        {% if is_story %}
+          <p class="stamp">
+            {{ site.author.display_name | escape }}
+            <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+            {% if page.tag %}<span class="p-category">{{ page.tag | escape }}</span>{% endif %}
+          </p>
+        {% elsif section == 'about' or section == 'resume' %}
+          <p class="credit">{{ site.author.display_name | escape }}</p>
+        {% endif %}
+      </div>
+      {% if section == 'about' %}<img class="portrait" width="156" height="156" alt="{{ site.author.display_name | escape }}" src="{{ site.author.avatar | relative_url }}">{% endif %}
+      {% if section == 'resume' %}{% include formats.html %}{% endif %}
+    </header>
+    <div class="story-copy">
+      {{ content }}
+    </div>
+    {% if is_story %}
+      <nav class="next-up" aria-label="More {{ section }}">
+        {% assign more = site[section] | sort: 'date' | reverse %}
+        <h2>More {{ section }}</h2>
+        {% assign n = 0 %}
+        {% for item in more %}
+          {% unless item.url == page.url %}
+            <a href="{{ item.url | relative_url }}">{{ item.title | markdownify | strip_html | strip | escape_once }}</a>
+            {% assign n = n | plus: 1 %}
+          {% endunless %}
+          {% if n == 2 %}{% break %}{% endif %}
+        {% endfor %}
+        <a class="more" href="{{ section_path | relative_url }}">All {{ section }}</a>
+      </nav>
+    {% endif %}
+  </article>
+</main>

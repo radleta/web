@@ -48,13 +48,15 @@ sidebar:
   }
 </style>
 
+{% include chart-data.html %}
+<div id="charts" hidden>
 <p class="notice">
-  <i class="fa fa-info-circle"></i> <strong>Note:</strong>
+  <strong>Note:</strong>
   Click on the buttons below to filter the timeline by Career, Company,
   Position, or Technologies. The timeline will update accordingly.
 </p>
 
-<div style="text-align: center; margin-bottom:20px">
+<div class="timeline-controls" role="group" aria-label="Group timeline by">
   <button onclick="updateTimeline('career')">Career</button>
   <button onclick="updateTimeline('company')">Company</button>
   <button onclick="updateTimeline('position')">Position</button>
@@ -62,21 +64,24 @@ sidebar:
 </div>
 
 <h2 id="timelineTitle" style="margin-bottom: 20px;"></h2>
-<div id="timeline"></div>
+<div class="timeline-scroll" tabindex="0" role="region" aria-labelledby="timelineTitle">
+  <div id="timeline"></div>
+</div>
 <div id="tagCloud" style="display: none;"></div>
+
+</div>
 
 <script>
   let timelineData = [];
   let selectedTechnology = null;
 
-  fetch('/assets/downloads/adleta_richard_resume_full.json')
-    .then(response => response.json())
+  loadChartData()
     .then(data => {
       timelineData = data.work;
       updateTimeline('career'); // Default view
       document.getElementById('timelineTitle').innerText = 'Career Timeline';
     })
-    .catch(error => console.error('Error loading timeline data:', error));
+    .catch(chartUnavailable);
 
   function updateTimeline(view) {
     if (view === 'technologies') {
@@ -147,12 +152,14 @@ sidebar:
     tagCloud.style.display = 'flex';
 
     Object.keys(allTechnologies).forEach(tech => {
-      const tag = document.createElement('span');
+      const tag = document.createElement('button');
       tag.textContent = tech;
+      tag.setAttribute('aria-pressed', tech === selectedTechnology);
       tag.className = `tag ${tech === selectedTechnology ? 'selected' : ''}`;
       tag.onclick = () => {
         selectedTechnology = selectedTechnology === tech ? null : tech;
         updateTimeline('technologies');
+        Array.from(tagCloud.children).find(button => button.textContent === tech)?.focus({ preventScroll: true });
       };
       tagCloud.appendChild(tag);
     });

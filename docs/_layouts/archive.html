@@ -1,0 +1,49 @@
+---
+layout: site
+---
+{% assign assets = '/assets/home' | relative_url %}
+{% assign section = page.url | split: '/' | slice: 1 | first %}
+<main id="main" tabindex="-1">
+  {% assign is_notes = false %}
+  {% if section == 'notes' %}{% assign is_notes = true %}{% endif %}
+  {% assign entries = site[section] | sort: 'date' | reverse %}
+  <div class="archives {{ section }}-archive">
+    <header class="library">
+      <h1 id="page-title">{{ page.title }}</h1>
+      {% if is_notes %}
+        {{ content }}
+        <img class="pen-art" src="{{ assets }}/pen.svg" alt="" width="388" height="196">
+      {% endif %}
+      {% assign feed = '/feed.xml' %}
+      {% if is_notes %}{% assign feed = '/feed/notes.xml' %}{% endif %}
+      <a class="subscribe" href="{{ feed | relative_url }}">
+        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M3 4a13 13 0 0 1 13 13M3 10a7 7 0 0 1 7 7"/><circle cx="4" cy="16" r="1" fill="currentColor"/>
+        </svg>
+        {{ page.title }} feed
+      </a>
+    </header>
+    <div class="shelf">
+      {% for item in entries %}
+        {% if is_notes %}{% assign date_key = item.date | date: "%B %Y" %}{% else %}{% assign date_key = item.date | date: "%Y" %}{% endif %}
+        {% if date_key != prev_key %}
+          <h2 id="{{ date_key | slugify }}">{{ date_key }}</h2>
+          {% assign prev_key = date_key %}
+        {% endif %}
+        <article>
+          <div class="stamp">
+            <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%b %-d, %Y' }}</time>
+            {% if item.tag %}<span>{{ item.tag | escape }}</span>{% endif %}
+          </div>
+          <h3><a href="{{ item.url | relative_url }}">{{ item.title | markdownify | strip_html | strip | escape_once }}</a></h3>
+          {% if is_notes %}
+            {% if item.takeaway %}<p>{{ item.takeaway | markdownify | strip_html | strip | escape_once }}</p>{% endif %}
+          {% else %}
+            {% assign summary = item.excerpt | strip_html | strip | remove_first: 'TL;DR:' | strip | newline_to_br | split: '<br />' | first | strip %}
+            {% if summary != empty %}<p>{{ summary | truncatewords: 42 | escape_once }}</p>{% endif %}
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</main>

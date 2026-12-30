@@ -21,6 +21,10 @@ sidebar:
 
 <style>
   /* Main Container Styling */
+  .infographic-container[hidden] {
+    display: none;
+  }
+
   .infographic-container {
     width: 100%;
     display: grid;
@@ -258,6 +262,8 @@ sidebar:
   </p>
 </div>
 
+{% include chart-data.html %}
+<div id="charts" hidden>
 <div class="filter-controls">
   <div class="filter-group">
     <span class="filter-label">Filter by Year Range</span>
@@ -265,20 +271,21 @@ sidebar:
   </div>
 
   <div class="filter-group">
-    <span class="filter-label">Filter by Company</span>
+    <label class="filter-label" for="company-filter">Filter by Company</label>
     <select id="company-filter" class="filter-select">
       <option value="all">All Companies</option>
     </select>
   </div>
 
   <div class="filter-group">
-    <span class="filter-label">Filter by Technology</span>
+    <label class="filter-label" for="tech-filter">Filter by Technology</label>
     <select id="tech-filter" class="filter-select">
       <option value="all">All Technologies</option>
     </select>
   </div>
 </div>
 
+<p id="no-results" role="status" hidden>No roles match these filters. Try a different year range, company or technology.</p>
 <div class="infographic-container">
   <div id="career-summary" class="visualization-card">
     <h3>Career Overview</h3>
@@ -323,6 +330,8 @@ sidebar:
   </div>
 </div>
 
+</div>
+
 <script>
   // Main data and filter variables
   let resumeData = null;
@@ -358,8 +367,7 @@ sidebar:
 
   // Initialize visualizations
   function initVisualizations() {
-    fetch('/assets/data/richard_adleta_resume_full.json')
-      .then(response => response.json())
+    loadChartData()
       .then(data => {
         resumeData = data;
         filteredData = data.work;
@@ -374,7 +382,7 @@ sidebar:
         createTechStreamGraph();
         createSunburstChart();
       })
-      .catch(error => console.error('Error loading resume data:', error));
+      .catch(chartUnavailable);
   }
 
   // Initialize filter controls
@@ -455,7 +463,12 @@ sidebar:
 
   // Update all visualizations based on filters
   function updateVisualizations() {
+    if (!resumeData || document.getElementById('charts').hidden) return;
     filteredData = filterData();
+    const empty = filteredData.length === 0;
+    document.getElementById('no-results').hidden = !empty;
+    document.querySelector('.infographic-container').hidden = empty;
+    if (empty) return;
 
     updateCareerSummary();
     updateSkillsBubbleChart();

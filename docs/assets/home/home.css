@@ -1158,3 +1158,18 @@ h1 {
     break-inside: avoid;
   }
 }
+.end .signed {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.end .signed .autograph {
+  display: inline-flex;
+  align-items: center;
+  width: 68px;
+  min-height: 44px;
+}
+.end .signed .autograph svg {
+  width: 100%;
+  height: auto;
+}

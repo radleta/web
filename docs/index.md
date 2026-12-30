@@ -1,6 +1,5 @@
 ---
 layout: home
-display_name: "Richard C. Adleta"
 title: "Hands‑On Senior Software Architect & Full-Stack Engineer"
 permalink: /
 ---

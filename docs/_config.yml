@@ -53,6 +53,7 @@ defaults:
       type: posts
     values:
       author_profile: true
+      layout: single
       read_time: true
       comments: true
       share: true
@@ -74,6 +75,7 @@ defaults:
 
 author:
   name: "Richard Adleta"
+  display_name: "Richard C. Adleta"
   email: "radleta@gmail.com"
   avatar: "/assets/images/radleta_headshot_v4.png"
   bio: "Senior Software Architect & Full-Stack Engineer"

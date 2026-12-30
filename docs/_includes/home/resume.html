@@ -19,7 +19,7 @@
   </nav>
   <div class="folio" aria-hidden="true">
     <div class="sheet">
-      <div class="byline">{{ page.display_name | escape }}{% include home/rca.svg %}</div>
+      <div class="byline">{{ site.author.display_name | escape }}{% include home/rca.svg %}</div>
       <div class="occupation">{{ page.title | escape }}</div>
       {% if job %}
         <div class="chapter">Experience</div>

@@ -24,7 +24,8 @@ So instead of formatting another résumé in Word...
 
 
 
-## ⚡️ I Didn't Want to Tell You. I Wanted to *Show* You.
+## I Didn't Want to Tell You. I Wanted to *Show* You.<span id="&#xFE0F;-i-didnt-want-to-tell-you-i-wanted-to-show-you"></span>
+{: id="-i-didnt-want-to-tell-you-i-wanted-to-show-you"}
 
 When I saw a job posting that really excited me, I started asking:
 
@@ -41,7 +42,8 @@ But on code.
 
 
 
-## 🛠 Introducing: The Resume Viewer (Prototype v0.1)
+## Introducing: The Resume Viewer (Prototype v0.1)
+{: id="-introducing-the-resume-viewer-prototype-v01"}
 
 I built a custom, interactive **resume viewer** using:
 
@@ -62,7 +64,8 @@ The Resume Viewer is more than a showcase—it's a **prototype web application**
 
 
 
-## 🧭 Four Views. One Purpose.
+## Four Views. One Purpose.
+{: id="-four-views-one-purpose"}
 
 I built the Resume Viewer around four primary views—each with a different focus, each in various stages of completion. Each view is a different lens on my experience, and each is evolving as I experiment and get feedback.
 
@@ -129,7 +132,8 @@ Right now, it simply shows the core data used to render everything. But my visio
 
 All of this is built on top of Zod schema validation (with my own extensions), so you can trust that the data is both well-structured and extensible. If you want to see how the schema works, check out the documentation linked below.
 
-## 📊 The Data Behind the Design
+## The Data Behind the Design
+{: id="-the-data-behind-the-design"}
 
 Let's talk about what powers this whole thing: **structured data**.  
 Instead of hardcoding my experience, I built the Resume Viewer around the [JSON Resume schema](https://jsonresume.org/schema)—but I didn't stop there.
@@ -142,13 +146,14 @@ The standard schema is a great starting point, but I wanted to go deeper. So I *
 This means the Resume Viewer isn't just a static display. It's **data-driven** and designed for exploration. Want to see which skills I used at which company? Or how my expertise evolved over time? Now you can.
 
 If you're curious about the technical details, I've documented the schema system—including how I layered custom extensions on top of the JSON Resume spec—right here:  
-👉 [Schema Documentation (README)](https://github.com/radleta/resume-viewer/blob/main/lib/src/schema/README.md)
+[Schema Documentation (README)](https://github.com/radleta/resume-viewer/blob/main/lib/src/schema/README.md)
 
 So, whether you're a hiring manager, a fellow developer, or just someone who loves data, you can dig into the structure behind the scenes—and see how thoughtful modeling unlocks new ways to tell a story.
 
 
 
-## 🔍 The "Why" Behind It All
+## The "Why" Behind It All
+{: id="-the-why-behind-it-all"}
 
 > "I've been heads-down building production systems for years, and ironically, none of that shows up in a GitHub profile."
 
@@ -160,7 +165,8 @@ From scratch, I hand-built almost every component. The only external library? Re
 
 
 
-## 🧪 A Prototype in Motion
+## A Prototype in Motion
+{: id="-a-prototype-in-motion"}
 
 {% include figure popup=true image_path="/assets/resume-viewer/0.1.1/resume-viewer-prototype.png" alt="It's a prototype in motion" %}
 
@@ -179,7 +185,8 @@ If you have thoughts, ideas, or just want to see how a prototype grows into some
 
 
 
-## 💡 But Wait—There's More
+## But Wait—There's More
+{: id="-but-waittheres-more"}
 
 This viewer? Just one of many systems I've built (and broken, and rebuilt) over the years:
 
@@ -191,7 +198,8 @@ When I say I build things from the ground up, I mean it.
 
 Not just code—but platforms people actually use.
 
-## 🙏 Thanks for Reading
+## Thanks for Reading
+{: id="-thanks-for-reading"}
 
 > "The companies I thrive in are the ones where I can write code, build something real, and see it used."
 
@@ -199,8 +207,8 @@ That's what this is.
 
 And if it resonates with you—whether you're hiring, curious, or building something yourself—I'd love to hear from you.
 
-🧭 [Explore the Resume Viewer →](https://resume-viewer.richardadleta.com/)
+[Explore the Resume Viewer](https://resume-viewer.richardadleta.com/)
 
-💻 [See the code on GitHub →](https://github.com/radleta/resume-viewer)
+[See the code on GitHub](https://github.com/radleta/resume-viewer)
 
-📬 [Let's connect → radleta@gmail.com](mailto:radleta@gmail.com)
+[Let's connect (radleta@gmail.com)](mailto:radleta@gmail.com)

@@ -1,0 +1,29 @@
+{% assign source = site.data.downloads.adleta_richard_resume_full.formats | where: 'format', 'json' | first %}
+<p id="chart-message" role="status">The charts require JavaScript. <a href="{{ '/resume/full' | relative_url }}#experience">Read the work history</a></p>
+<script>
+  const chartMessage = document.getElementById('chart-message');
+  chartMessage.hidden = true;
+
+  async function loadChartData() {
+    const response = await fetch('{{ source.path | relative_url }}');
+    if (!response.ok) throw Error('Resume data unavailable');
+    const data = await response.json();
+    // Calendar dates have no timezone. Parsing a bare ISO date at UTC midnight
+    // can move a January start into the previous year in Spokane.
+    const localDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T00:00:00' : value;
+    data.work = data.work.map(job => ({
+      ...job,
+      startDate: localDate(job.startDate),
+      endDate: localDate(job.endDate),
+      technologies: (job.skills || []).map(skill => skill.name)
+    }));
+    document.getElementById('charts').hidden = false;
+    return data;
+  }
+
+  function chartUnavailable() {
+    document.getElementById('charts').hidden = true;
+    chartMessage.firstChild.textContent = 'The charts couldn’t load. ';
+    chartMessage.hidden = false;
+  }
+</script>

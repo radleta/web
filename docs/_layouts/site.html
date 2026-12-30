@@ -1,0 +1,93 @@
+---
+---
+<!doctype html>
+<html lang="{{ site.locale | default: 'en' | replace: '_', '-' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  {% unless site.atom_feed.hide %}
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} Feed" href="{{ '/feed.xml' | relative_url }}">
+  {% endunless %}
+  {% include head/custom.html %}
+  {% assign assets = '/assets/home' | relative_url %}
+  <link rel="icon" type="image/svg+xml" href="{{ assets }}/r3.svg">
+  <link rel="preload" as="font" type="font/woff2" href="{{ assets }}/type/newsreader-display.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{{ assets }}/type/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="{{ assets }}/home.css">
+  {% if page.url == '/' %}
+    <link rel="modulepreload" href="{{ assets }}/strokes.js">
+    <link rel="modulepreload" href="{{ assets }}/water.js">
+    <link rel="modulepreload" href="{{ assets }}/paint.js">
+    <script>
+      // Reserve the first visit for the brush. A late or blocked script must never hide the page.
+      try {
+        if (!location.hash && !sessionStorage.getItem('rca.visited') &&
+            !sessionStorage.getItem('rca.paused') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+          const reveal = () => document.documentElement.classList.remove('preparing');
+          document.documentElement.classList.add('preparing');
+          setTimeout(reveal, 750);
+          for (const event of ['keydown', 'pointerdown', 'wheel', 'scroll']) {
+            window.addEventListener(event, reveal, { once: true, passive: true });
+          }
+        }
+        sessionStorage.setItem('rca.visited', '1');
+      } catch { /* Without tab storage, open directly on the welcome. */ }
+    </script>
+    <script type="module" src="{{ assets }}/signature.js"></script>
+  {% else %}
+    <link rel="stylesheet" href="{{ assets }}/journal.css">
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% if page.url == '/' %}
+    <div id="veil" aria-hidden="true" hidden></div>
+    <button type="button" id="skip" hidden>Skip intro
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </button>
+  {% endif %}
+  {% assign section = page.url | split: '/' | slice: 1 | first %}
+  {% assign section_path = section | prepend: '/' %}
+  <div class="paper{% unless page.url == '/' %} journal{% endunless %}" id="top" tabindex="-1">
+    <header class="mast">
+      <nav id="site-nav" aria-label="Main">
+        {% for link in site.data.navigation.main %}
+          <a href="{{ link.url | relative_url | escape }}"{% if link.url == page.url or link.url == section_path %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+        {% endfor %}
+      </nav>
+      {% if page.url == '/' %}
+        <button type="button" id="motion" aria-label="Pause signature motion" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path class="pause" d="M9.5 8.3v7.4m5-7.4v7.4"/>
+            <path class="play" d="M10 8.3 16 12l-6 3.7z"/>
+          </svg>
+        </button>
+      {% endif %}
+    </header>
+
+    {{ content }}
+
+    <footer id="footer" class="end">
+      <span class="signed">
+        <a class="autograph" href="{{ '/' | relative_url }}" aria-label="{{ site.author.display_name | escape }} home">
+          <span aria-hidden="true">{% include home/rca.svg %}</span>
+        </a>
+        <span>{{ site.author.display_name | escape }}</span>
+      </span>
+      <nav aria-label="Profile links">
+        <a href="{{ '/about' | relative_url }}">About</a>
+        {% for link in site.author.links %}
+          {% if link.label == 'GitHub' or link.label == 'LinkedIn' %}
+            <a href="{{ link.url | escape }}">{{ link.label }}</a>
+          {% endif %}
+        {% endfor %}
+        <a href="#top">Back to top
+          <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15V3m-5 5 5-5 5 5"/></svg>
+        </a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% assign menu = site.data.navigation.resume | where: 'title', 'Formats' | first %}
+{% assign edition = 'condensed' %}
+{% if page.url == '/resume/full' %}{% assign edition = 'full' %}{% endif %}
+{% assign key = edition | prepend: 'adleta_richard_resume_' %}
+{% assign pdf = site.data.downloads[key].formats | where: 'format', 'pdf' | first %}
+<nav class="formats" aria-label="Resume formats">
+  <a class="action" href="https://resume.richardadleta.com/">Interactive resume
+    <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg>
+  </a>
+  <div>
+    {% for item in menu.children %}
+      <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    {% endfor %}
+    {% if page.url == '/resume' %}
+      <a href="#downloads">Downloads</a>
+    {% elsif pdf.path %}
+      <a href="{{ pdf.path | relative_url }}" aria-label="{{ edition | capitalize }} resume PDF">PDF</a>
+    {% endif %}
+  </div>
+</nav>
