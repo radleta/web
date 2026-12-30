@@ -1,0 +1,29 @@
+---
+layout: site
+---
+<main id="main" tabindex="-1">
+  <section class="hero" id="-handson-senior-software-architect--full-stack-engineer" tabindex="-1" aria-labelledby="page-title">
+    <div class="about-lead">
+      <h1 id="page-title">About me</h1>
+      <p class="opening">Nothing brings me more satisfaction than watching someone interact with what I’ve built and hearing their reaction: <em>“Wow!”</em></p>
+    </div>
+    <figure class="person">
+      <div class="portrait-image">
+        <img src="{{ site.author.avatar | relative_url }}" width="800" height="600" alt="{{ site.author.name | escape }}">
+        {% include about/brush.svg %}
+      </div>
+      <figcaption>{{ site.author.display_name | escape }} <span>{{ site.author.location | escape }}</span></figcaption>
+    </figure>
+  </section>
+  <div id="article">
+    <nav class="contents" aria-label="About sections">
+      <a href="#-my-approach">Why I build</a>
+      <a href="#working-with-ai">Building with AI</a>
+      <a href="#-technologies--expertise">The tools I build</a>
+      <a href="#-my-journey">What I draw on</a>
+      <a href="#-beyond-work">Beyond work</a>
+      <a href="#-lets-connect">Let’s connect</a>
+    </nav>
+    {{ content }}
+  </div>
+</main>

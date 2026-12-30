@@ -1,0 +1,30 @@
+{% assign canonical = page.url | absolute_url %}
+{% assign profile_name = site.author.display_name %}
+{% if page.url == '/' %}
+  {% capture social_title %}{{ profile_name }} · {{ page.title }}{% endcapture %}
+{% else %}
+  {% capture social_title %}{{ page.title }} {{ profile_name }}{% endcapture %}
+{% endif %}
+<title>{{ page.title | escape }} · {{ profile_name | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<meta name="author" content="{{ profile_name | escape }}">
+<link rel="canonical" href="{{ canonical | escape }}">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ site.locale | default: 'en_US' | replace: '-', '_' | escape }}">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:url" content="{{ canonical | escape }}">
+<meta property="og:title" content="{{ social_title | escape }}">
+<meta property="og:description" content="{{ page.social_description | escape }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ social_title | escape }}">
+<meta name="twitter:description" content="{{ page.social_description | escape }}">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ profile_name | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }}
+}
+</script>

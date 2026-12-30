@@ -1,61 +1,113 @@
 ---
-layout: single
+layout: about
 title: "About"
-author_profile: true
-share: true
-toc: true
+description: "Find out why Richard C. Adleta redesigned his resume viewer with AI and how leading engineering teams shaped the way he works today."
+social_description: "I built my resume viewer to show what I could do as a programmer. Today I want it to show how I build software with AI."
 ---
 
-## **Hands‑On Senior Software Architect & Full-Stack Engineer**
-{: id="-handson-senior-software-architect--full-stack-engineer"}
+<section class="topic approach" id="-my-approach" tabindex="-1" aria-labelledby="title-approach">
+  <div class="side">
+    <h2 id="title-approach">Why I build</h2>
+    {% include about/plane.svg %}
+  </div>
+  <div class="prose" markdown="1">
 
-With over 20 years of experience in software architecture, engineering leadership, and building innovative solutions, I thrive at the intersection of **creativity** and **technology**. My passion for **coding** and **problem-solving** has always been the driving force behind everything I do, both in my career and as a hobby.
+I sat down to write a resume and ended up building a **resume viewer.**
 
-## My Journey
-{: id="-my-journey"}
+It was 2025, and I needed a resume for the first time since 2008. As I tried to fit my career onto two pages, I started wondering what you’d want to find first. What if you could [pick a skill and see where I’d used it](https://resume.richardadleta.com/#skills)?
 
-From early in my career as a .NET developer to leading teams as a Lead Architect, my path has been one of continuous exploration. Whether I'm solving complex challenges at work or creating something new in my spare time, I'm always drawn to **building things that people use**. Nothing brings me more satisfaction than watching someone interact with what I've built and hearing their reaction: _"Wow!"_
+A couple of weeks later I had a working version. In [my first post about the viewer]({{ '/posts/resume-viewer-intro' | relative_url }}), I made a point of saying I’d built almost every component by hand. I was proud of that, and I still am.
 
-Over the years, I've taken on a variety of roles:
+  </div>
+</section>
 
-- **Lead Architect** at Nexxt, Inc., where I developed scalable, AI-driven solutions, including an enterprise AI Assistant and advanced integration frameworks.
-- **Partner & Principal Engineer** of All Kids Network, an educational platform serving millions of users annually, where I built and evolved a robust, cloud-native architecture.
-- **VP of Engineering** to **CTO** at Splinterlands, where I contributed to blockchain-based gaming products and scaled engineering teams to meet rapid growth demands.
+<section class="topic practice" id="working-with-ai" tabindex="-1" aria-labelledby="title-practice">
+  <div class="side">
+    <h2 id="title-practice">Building with AI</h2>
+  </div>
+  <div class="prose" markdown="1">
 
-Through all of these experiences, I've remained hands-on with the code. I love **writing code**, solving problems, and pushing the limits of what's possible. The rise of **AI** has only fueled my excitement, enabling me to build smarter, more innovative solutions.
+When I [started this site]({{ '/posts/excited-to-build' | relative_url }}) in 2024, I was looking forward to “building more, coding more, and sharing more.”
 
-## My Approach
-{: id="-my-approach"}
+I got two out of three right.
 
-I'm not just a leader—I'm a **builder** at heart. I take pride in rolling up my sleeves and diving into the code, whether it's to solve a problem, architect a new system, or optimize an existing one. My approach is rooted in being **hands-on** and **collaborative**: I love working directly with teams to bring ideas to life.
+A week later I wrote, [“English is a programming language too.”]({{ '/posts/better-docs-with-ai' | relative_url }}) Back then I loved using AI for documentation because it left me more time to write code. These days I have AI write the code.
 
-For me, coding is both a **hobby** and a career. I'm constantly torn between the two, as I find immense joy in exploring new ideas and creating things, whether at work or in my free time. That drive for exploration is what keeps me excited every day—there's always something new to learn, a new challenge to tackle, or a new solution to build.
+I held off using AI on my resume viewer because I wanted people to see what I could do as a programmer. It took me a while to see the irony in leaving AI out of the very project I’d built to show you how I work.
 
-## Technologies & Expertise<span id="&#xFE0F;-technologies--expertise"></span>
-{: id="-technologies--expertise"}
+When I asked AI to help me redesign the timeline, the jobs flew by so fast I could barely read them. Slowing it down enough to take in each job stretched the whole thing to nearly two minutes. Even I was getting impatient watching my own career go by.
 
-Over the years, I've mastered a wide array of technologies that allow me to build efficient, scalable solutions. Here's a breakdown of my core expertise:
+Now the pace adapts to each resume. Mine moves quickly through the early years and lingers on the more recent work. You can [watch the whole timeline in 30 seconds](https://resume.richardadleta.com/#visualizer) or stop to explore any job that interests you.
 
-- **Programming Languages**: C#, JavaScript, TypeScript, SQL – Mastery in building full-stack applications and backend systems using .NET and modern JavaScript frameworks.
-- **Frameworks**: ASP.NET MVC, .NET Core, Angular, React – Developed dynamic, responsive web applications with an emphasis on scalability and user experience.
-- **Cloud Platforms**: AWS (DynamoDB, Lambda, S3, Elastic Beanstalk, CloudFront) – Designed cloud-native, highly available solutions leveraging key AWS services for data storage, processing, and serverless computing.
-- **Databases**: SQL Server, PostgreSQL, DynamoDB, Redis – Expertise in designing and optimizing relational and NoSQL databases for high-traffic environments.
-- **DevOps & CI/CD**: Implemented automated build and deployment pipelines using tools like Jenkins, MSBuild, and GitHub Actions, ensuring smooth, continuous delivery.
-- **AI Integration**: Built AI-driven frameworks for intelligent automation and recommendations, enhancing enterprise applications with NLP and machine learning capabilities.
-- **Blockchain & Gaming**: Contributed to blockchain-based gaming products, leveraging technologies like HIVE engine, PostgreSQL, and AWS for scalable, innovative solutions.
+<p class="extra"><a href="https://resume-viewer.richardadleta.com/">Try the viewer with your own JSON Resume<svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg></a></p>
 
-Every technology in my toolkit has been honed by building real-world solutions that impact users and drive business success. Whether it's designing microservices, implementing AI-driven features, or architecting cloud-native applications, I'm passionate about the **craft** of development.
+  </div>
+</section>
 
-## Beyond Work
-{: id="-beyond-work"}
+<section class="topic tools" id="-technologies--expertise" tabindex="-1" aria-labelledby="title-tools">
+  <span class="anchor" id="&#xFE0F;-technologies--expertise"></span>
+  <div class="side">
+    <h2 id="title-tools">The tools I build</h2>
+  </div>
+  <div class="prose" markdown="1">
 
-When I'm not coding, you'll often find me relaxing with a good **game**. Gaming has always been my go-to way to unwind, and I love the creativity and immersion that great games provide. It's this same love for creating experiences that drives my work—whether I'm writing code or playing, I'm always thinking about how to build something better.
+One of the first tools I built for working with AI helped me pull the right files into a conversation. I soon realized how much an AI agent could miss even with all the code in front of it.
 
-In addition to gaming, I spend as much time as I can with my family. I believe in maintaining a healthy balance between work, play, and family life, which keeps me grounded and creative.
+In an early design for this site, each loop of the infinity sign opened a different menu. Once I tried it, I realized I’d rather let you play with the ink. The code can tell you exactly how the ink moves, but it won’t tell you why I took the menus out.
 
-## Let's Connect
-{: id="-lets-connect"}
+When I led engineering teams, I wanted people to know enough about a project to make good decisions on their own, including when to come get me. I want the same thing from an AI agent.
 
-I'm always interested in collaborating, whether on exciting new projects, innovative technologies, or simply connecting with fellow creators. Feel free to [reach out on LinkedIn](https://www.linkedin.com/in/radleta) or [check out my GitHub](https://github.com/radleta) to see some of my work.
+With the [tools I built for Claude Code](https://github.com/radleta/claude-plugins), I can start with half an idea. An agent asks me questions and sketches out a few designs. Once I pick one, I can split up the work among several agents and have another test the result in a browser.
 
-Let's build something **amazing** together.
+We keep track of what we decided and why. That way, if a different agent picks up the work tomorrow, it already knows what happened to those menus.
+
+  </div>
+</section>
+
+<section class="topic journey" id="-my-journey" tabindex="-1" aria-labelledby="title-journey">
+  <div class="side">
+    <h2 id="title-journey">What I draw on</h2>
+  </div>
+  <div class="prose" markdown="1">
+
+What surprised me is how much of my career I get to use at once.
+
+Long before I started working with AI, I set up teams at Chatham Financial to automate our builds and generate the code we kept writing by hand.
+
+The first time I was Lead Architect at Nexxt, I built a system that could send 25 million emails a day. When I went back, I built an AI assistant to help a recruiter figure out what to say to one person.
+
+After serving as CTO at Splinterlands, I got to help design the games. I’ve also been a partner at All Kids Network since 2014, long enough to see which of my decisions have held up.
+
+All of that can come up in a conversation with AI about a single button. I’ll start out thinking about what you expect it to do and how it’ll hold up if a million people click it. By the time I’m done, I’m wondering why I’m making you click it at all.
+
+You can [explore my work history]({{ '/resume/full' | relative_url }}#experience) or [see which skills I’ve used together](https://resume.richardadleta.com/#infographic?section=together).
+
+  </div>
+</section>
+
+<section class="topic beyond" id="-beyond-work" tabindex="-1" aria-labelledby="title-beyond">
+  <div class="side">
+    <h2 id="title-beyond">Beyond work</h2>
+    {% include about/gamepad.svg %}
+  </div>
+  <div class="prose" markdown="1">
+
+I love getting lost in a good game, though part of me is always trying to figure out how it works and what I’d change if I were designing it.
+
+I spend as much time as I can with my family. That time together keeps me grounded.
+
+  </div>
+</section>
+
+<section class="topic close" id="-lets-connect" tabindex="-1" aria-labelledby="title-close">
+  <div class="side">
+    <h2 id="title-close">Let’s connect</h2>
+  </div>
+  <div class="prose" markdown="1">
+
+If you’ve ever started a project just to see if you could pull it off, I’d love to hear what you built.
+
+Say hello on [LinkedIn](https://www.linkedin.com/in/radleta) or follow my work on [GitHub](https://github.com/radleta).
+
+  </div>
+</section>

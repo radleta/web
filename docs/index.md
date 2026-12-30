@@ -1,12 +1,15 @@
 ---
 layout: home
-title: "Hands‑On Senior Software Architect & Full-Stack Engineer"
+title: "Senior Software Architect"
 permalink: /
+description: "Meet Richard C. Adleta, a software architect in Spokane who builds with AI. Explore his interactive resume, projects and writing."
+social_description: "What I love about building with AI is how quickly I can go from “I wonder if…” to “Here, try this.”"
 ---
 
-## Welcome to My Professional Portfolio
-{: id="-welcome-to-my-professional-portfolio"}
+<h2 id="-welcome-to-my-professional-portfolio">Hi, I’m Richard Adleta.</h2>
 
-Hi, I'm **Richard Adleta**, a hands-on software developer with over 20 years of experience in **software architecture**, **AI integration**, and **full-stack development**. I'm passionate about **building scalable, innovative solutions** that solve real-world problems.
+<p>I’ve been building software for over 20 years, and I still have more ideas than time to try them. What I love about <strong>building with AI</strong> is how quickly I can go from “I wonder if…” to “Here, try this.”</p>
 
-Explore my **[Resume](/resume)** to see how I've applied my expertise across industries, or check out the **[About](/about)** page to learn more about my journey.
+<p>Years ago, I put an infinity sign on my resume packet to say I’d never run out of ideas. Now it’s part of <a href="#top">my signature</a><span class="try-signature">, where the blue ink ripples each time you tap my initials</span>.</p>
+
+<p class="welcome-links">You can <a href="https://resume.richardadleta.com/#skills">explore my resume by skill</a> <span>or <a href="{{ '/about' | relative_url }}">read more about me</a>.</span></p>

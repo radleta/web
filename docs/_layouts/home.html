@@ -13,7 +13,8 @@ layout: site
     </div>
     <div class="title">
       <h1 id="page-title">{{ site.author.display_name | escape }}</h1>
-      <p class="role"><span>{{ page.title | escape | replace: ' &amp; ', '</span> <span>&amp; ' }}</span></p>
+      <p class="role"><span>{{ page.title | escape }}</span></p>
+      <p class="personal">I build software for a living.<br> <em>I do it for fun, too.</em></p>
     </div>
     <section class="bio" aria-labelledby="-welcome-to-my-professional-portfolio">
       <div class="photo">
@@ -22,6 +23,7 @@ layout: site
       <span class="caption">{{ site.author.location | escape }}</span>
       {{ content }}
     </section>
+    {% include home/focus.html %}
     {% include home/notes.html %}
   </div>
   {% include home/posts.html %}
@@ -29,8 +31,8 @@ layout: site
   <section class="about" id="about" tabindex="-1" aria-labelledby="about-title">
     <div>
       <h2 id="about-title">About me</h2>
-      <p>I love turning <em>ideas</em> into things <em>people use.</em></p>
-      <a class="more" href="{{ '/about' | relative_url }}">More about me
+      <p>I love seeing what <em>people do</em> with the things <em>I make.</em></p>
+      <a class="more" href="{{ '/about' | relative_url }}">Why I build software
         <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg>
       </a>
     </div>

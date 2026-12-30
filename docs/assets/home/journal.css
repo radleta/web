@@ -169,13 +169,6 @@
   color: var(--muted);
   letter-spacing: -0.013em;
 }
-.subject .portrait {
-  border-radius: 50%;
-  object-fit: cover;
-  width: clamp(96px, 13vw, 158px);
-  height: auto;
-  aspect-ratio: 1;
-}
 .story-copy,
 .next-up {
   max-width: var(--reading);
@@ -365,9 +358,6 @@
   }
   .subject .credit {
     margin-top: 8px;
-  }
-  .subject .portrait {
-    width: min(27vw, 125px);
   }
   .library .pen-art {
     width: 34vw;

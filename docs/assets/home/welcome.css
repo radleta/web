@@ -1,0 +1,139 @@
+/* Extend the welcome without moving the signature, title or portrait. */
+.spread {
+  grid-template-areas: 'art art' 'title bio' 'focus focus' 'notes notes';
+}
+.personal {
+  margin: clamp(26px, calc(2.86 * var(--u)), 42px) 0 0;
+  font: 430 clamp(26px, calc(var(--u) * 2.41), 35px) / 1.18 var(--serif);
+  letter-spacing: -0.026em;
+}
+.personal em {
+  font-weight: 430;
+  color: #1857c8;
+}
+.focus {
+  grid-area: focus;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  grid-template-areas: 'heading heading' 'artwork text';
+  column-gap: calc(5 * var(--u));
+  row-gap: clamp(24px, calc(2.6 * var(--u)), 40px);
+  align-items: center;
+  margin-top: clamp(44px, calc(4.8 * var(--u)), 70px);
+}
+.focus h2 {
+  grid-area: heading;
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, calc(2.5 * var(--u)), 38px);
+  font: 440 clamp(37px, calc(3.62 * var(--u)), 52px) / 1.04 var(--serif);
+  letter-spacing: -0.035em;
+}
+.focus h2::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+.sketchbook {
+  grid-area: artwork;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.focus .examples {
+  grid-area: text;
+  font-size: var(--body);
+  line-height: 1.6;
+  letter-spacing: -0.013em;
+  color: var(--copy);
+  text-wrap: pretty;
+}
+.focus p + p {
+  margin-top: 1.03em;
+}
+.focus strong {
+  font-weight: 590;
+  color: var(--ink);
+}
+.focus a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+.focus a:hover {
+  text-decoration-color: currentColor;
+}
+.try-signature {
+  color: var(--copy);
+  display: none;
+}
+.spread:has(#emblem:enabled) .try-signature {
+  display: inline;
+}
+@media (max-width: 920px) {
+  .spread {
+    grid-template-areas: 'art' 'title' 'bio' 'focus' 'notes';
+  }
+  .personal {
+    margin-top: 21px;
+    font-size: clamp(25px, 4.2vw, 30px);
+  }
+  .focus {
+    grid-template-areas: 'heading artwork' 'text text';
+    grid-template-columns: minmax(0, 1fr) 42%;
+    column-gap: 2%;
+    row-gap: 18px;
+    margin-top: 32px;
+  }
+  .focus h2 {
+    gap: 20px;
+  }
+}
+@media (max-width: 690px) {
+  .personal {
+    font-size: clamp(22px, 6.14vw, 28px);
+    line-height: 1.16;
+    margin-top: 19px;
+  }
+  .focus {
+    margin-top: 27px;
+    row-gap: 16px;
+  }
+  .focus h2 {
+    font-size: clamp(27px, 7.8vw, 38px);
+    gap: 14px;
+  }
+  .focus .examples {
+    font-size: 16.25px;
+    line-height: 1.66;
+  }
+}
+@media (max-width: 440px) {
+  .focus {
+    column-gap: 0;
+    grid-template-columns: minmax(0, 1fr) 49%;
+  }
+  .focus h2::after {
+    display: none;
+  }
+}
+@media print {
+  .focus {
+    break-inside: avoid;
+  }
+  .spread:has(#emblem:enabled) .try-signature {
+    display: none;
+  }
+}
+
+/* Keep each short choice readable on a phone, but allow wrapping inside
+   it if an enlarged font or an unusually narrow screen needs the space. */
+.welcome-links a,
+.welcome-links span {
+  display: inline-block;
+  max-width: 100%;
+}
+.welcome-links span a {
+  display: inline;
+}

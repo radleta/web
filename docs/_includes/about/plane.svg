@@ -1,0 +1,12 @@
+<svg class="sketch plane" viewBox="0 0 290 136" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <path d="M2 109C34 97 78 96 94 111S80 139 73 122C66 105 116 87 174 77" stroke="#1857c8" stroke-width="1.1" stroke-dasharray="4 6" stroke-linecap="round"/>
+  <path d="M116 89Q132 85 169 79L139 85L150 84Z" fill="#1857c8"/>
+  <path d="M138 56L281 7 222 106 191 74 170 86 173 62Z" fill="#fdfdfc"/>
+  <path d="M175 61L280 8 193 72 171 85Z" fill="#b0ccef"/>
+  <path d="M191 72L280 8 221 108 217 101Z" fill="#e3ebf4"/>
+  <path d="M176 62L265 17 185 69 171 85Z" fill="#386bb0"/>
+  <path d="M172 86L191 72 200 82 172 86Z" fill="#1c3351"/>
+  <path d="M138 56L281 7 222 106 192 73 171 86 174 62ZM174 62L280 8 191 73M171 86L200 82M188 74L222 106" stroke="#152537" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M150 55L254 17M150 57L174 60M195 74L271 16 221 102M205 82L219 95M233 80L252 48M174 77L183 65M179 75L196 57M184 71L204 52M209 77L201 72M212 75L204 70M216 72L208 67M219 70L211 65M224 68L214 62M228 65L217 60M231 63L220 58M234 60L223 56" stroke="#1b395b" stroke-width=".7"/>
+  <path d="M125 51L157 39M179 30L226 14M232 104L260 60M265 47L273 33M118 49L135 43M203 17L246 6" stroke="#396fb9" stroke-width=".8"/>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 384" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Architect’s sketchbook, a bridge in blue ink and a folded paper plane</title>
+  <defs>
+    <linearGradient id="paper" x1="0" y1=".4" x2="1" y2=".2">
+      <stop stop-color="#e9f0f9"/><stop offset=".06" stop-color="#fbfdff"/><stop offset=".77" stop-color="#fff"/><stop offset=".94" stop-color="#edf3fa"/><stop offset="1" stop-color="#b0c5e1"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1=".4" x2="1" y2=".1">
+      <stop stop-color="#90acd0"/><stop offset=".14" stop-color="#eff5fc"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#edf3fa"/>
+    </linearGradient>
+    <linearGradient id="wing" x1=".46" y1="0" x2=".62" y2="1">
+      <stop stop-color="#98bcf2"/><stop offset="1" stop-color="#225bc0"/>
+    </linearGradient>
+    <pattern id="ruled" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="skewX(17) rotate(-8)">
+      <path d="M0 11V0H13" stroke="#517dbc" stroke-width=".64" opacity=".54"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <path d="M.2 0v6m1-4v3" stroke="#1a3d65" stroke-width=".7"/>
+    </pattern>
+    <pattern id="marks" width="26" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <path d="M0 11V0M5 0v4m5 2V0m5 0v4m5 2V0m3 2V0" stroke="#2355a1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <!-- Long dry strokes under the cloth cover. -->
+  <g fill="#5d86bc">
+    <path opacity=".11" d="M5 296q148-21 228-31L95 281l343-48 155 23-56 3 74 2-152 23 62-6-162 48-33 25-184 17 94-15-206-24 62-6Z"/>
+    <path opacity=".2" d="M56 305l418-62 81 17-91 14 101-10-246 70-20 14-192-11 53-3Z"/>
+    <path opacity=".33" d="M23 306l118-10-81 6 50-2Zm14 20 70 3-32 2Zm75 17 115 4-65 1Zm362-73 138-14-104 14Zm-91 28 173-24-87 17Zm-68 54 93-17-30 10Z"/>
+  </g>
+  <g stroke="#92aac8" stroke-width="1">
+    <path d="M4 312q74-10 134-10M40 321l50 3M75 336l72 4m22 3 125 8M437 303l148-29m-92-6 129-14M172 358l57-5"/>
+    <path d="M42 333l45 3m-12-4 45 5m-72-19-30 3M376 358l69-14m79-54 98-30M180 360l107-10"/>
+  </g>
+  <path fill="#192c42" stroke="#13263c" stroke-width="2" d="M24 134Q140 97 245 114Q271 100 304 95L441 76Q456 73 463 88L542 257L535 277Q419 300 318 345Q304 351 276 343L99 332Q91 331 87 322Z"/>
+  <path fill="#1a55a4" d="M25 136Q115 105 240 116L448 77L541 258Q385 292 318 328L286 339L100 321Z"/>
+  <path fill="#f8fbfe" stroke="#203555" stroke-width="1.6" d="M35 135L99 319Q211 308 296 337Q343 308 528 264L521 249Q486 173 443 89Q304 93 246 122Q157 100 35 135Z"/>
+  <path fill="#bbccdf" d="M102 314Q233 300 290 337L287 325Q220 294 102 314M298 315Q336 287 521 252L526 261Q389 286 298 335Z"/>
+  <path fill="url(#hatch)" opacity=".5" d="M108 316Q215 307 293 325V334Q231 311 108 316M298 326Q365 286 523 256L528 264Q363 302 297 335Z"/>
+  <g stroke="#2c425f">
+    <path d="M96 310Q240 293 295 329Q351 289 529 255M103 317Q212 300 286 332M312 325Q381 294 525 260M37 142l59 166" stroke-width="1.2"/>
+    <path d="M99 313Q158 302 221 310M249 317q24 5 43 16M276 328l13 7M336 311l75-26M458 275l64-12M97 322l67-3M211 327l64 12" stroke-width=".8"/>
+  </g>
+  <!-- Pages drawn across the binding. -->
+  <path fill="url(#paper)" stroke="#203751" stroke-width="2" d="M34 131Q148 89 241 119L296 325Q239 284 97 308Z"/>
+  <path fill="url(#right)" stroke="#203751" stroke-width="2" d="M241 119Q274 96 345 90Q403 85 440 71L526 249Q370 273 296 325Z"/>
+  <path fill="url(#ruled)" opacity=".71" d="M47 137Q159 100 234 124L281 306Q207 277 103 297ZM251 124Q287 101 349 99L436 84L511 241Q348 267 303 307Z"/>
+  <path fill="#5072a7" opacity=".18" d="M220 115L241 120 295 324 273 311Z"/>
+  <g stroke="#3e6190">
+    <path d="M42 136Q162 99 232 122M99 300Q205 283 279 310M249 122Q270 105 349 95M297 317Q352 280 515 243M245 127l50 188" stroke-width=".9"/>
+    <path d="M62 151L112 288M118 292Q189 282 250 299M257 133L302 305M300 314Q375 269 507 246" stroke-width=".75"/>
+  </g>
+  <!-- Suspension bridge, pencil construction lines and dimension ticks. -->
+  <g transform="matrix(.98 -.08 .3 .94 62 171)">
+    <path d="M-2 80Q65 63 141 70T173 72L174 87Q86 71 0 94Z" fill="#bfd5ed" opacity=".7"/>
+    <g stroke="#7297c8" stroke-width=".88">
+      <path d="M5 17H155M14 84L163 83M-3 55L165 53M40-9L38 106M116-17L118 103M44 9L142 9M4 43L156 44M3 94L151 93"/>
+      <path d="M15 67h158M23 98h110M38 10l7-7M113 12l7-8M31 96l7-7M111 97l9-9M18 38l14-9M3 72L42 21"/>
+    </g>
+    <path fill="#2457a2" opacity=".18" d="M3 77L12 55 19 60 29 44 44 52 59 48 78 66 100 49 116 52 128 45 141 53 154 39 176 60V79Z"/>
+    <path d="M-3 79l172-7m-165 10 146-5M25 103h87M12 111l135-7m-92 8 45-2" stroke="#1857c8" stroke-width="1.1"/>
+    <path stroke="#203654" stroke-width="1.6" d="M8 56Q25 42 38 17Q80 95 117 10Q130 32 162 53M4 58Q23 41 44 16Q80 86 123 10Q139 39 167 55"/>
+    <path d="M0 58L167 53V58L2 63Z" fill="#1c365b"/>
+    <path fill="#245fb9" d="M34 87L37 15H46L45 86ZM113 82L115 9H124L125 81Z"/>
+    <path fill="#182e48" d="M34 87L37 15 40 11 39 87ZM113 82L114 10 117 6 118 82ZM32 88V82H48V88ZM111 84V78H128V83Z"/>
+    <path stroke="#fbfbfa" stroke-width="1.4" d="M41 22l-1 59M119 15l2 61M5 60l151-5"/>
+    <path stroke="#235a9d" stroke-width="1" d="M19 46v12m8-20v20m6-30v30m17-21v21m7-13v13m8-8v7m7-5v5m8-4v4m7-5v5m8-9v8m7-15v15m7-27v26m19-31v30m7-20v20m7-14v14m8-8v8"/>
+    <path stroke="#334c70" stroke-width="1.4" d="M12 89h39m23-2 16-1m13 0 36-3m-15 5 37-2M55 91l28-2m-55 6h21M2 96h15M138 78h26M50 75l52-2"/>
+  </g>
+  <!-- A measured drawing on the facing page. -->
+  <g transform="matrix(1 -.265 .38 .85 316 248)">
+    <path d="M-12-15H130V50H-12Z" fill="#dce9ff" opacity=".65"/>
+    <path d="M-10 14H146M-4 38H135M55-29V62M95-35V53" stroke="#7395c8" stroke-width=".95" stroke-dasharray="3 5"/>
+    <path d="M-10 19L112-20 60 36 41 16 24 24 26 16ZM26 16L112-20 41 16M32 24L45 20M24 24L35 15" stroke="#4774ad" stroke-width="1.65"/>
+    <path fill="url(#marks)" d="M-12 44H132V54H-12Z"/>
+  </g>
+  <path d="M216 309l19 6 13 43-12-4-8 11Z" fill="#1857c8"/>
+  <path d="M235 317l10 38-8-3-5 4Z" fill="#0a397e"/>
+  <!-- The fold leaves the plan behind. -->
+  <path d="M351 239C450 128 244 247 281 146C312 63 474 179 432 206C403 225 375 155 454 101" stroke="#2962ba" stroke-width="2.2" stroke-dasharray="6 8"/>
+  <path d="M420 137Q436 108 468 91L451 105Q431 118 420 137Z" fill="#1c5cc1"/>
+  <g stroke="#162e4d" stroke-width="1.9">
+    <path fill="#f7fbff" d="M353 48L606 12 506 145 467 94 424 118 420 73Z"/>
+    <path fill="#c0d7fa" d="M421 73L606 12 443 82 424 118Z"/>
+    <path fill="#28599b" d="M424 118L467 94 445 82Z"/>
+    <path fill="url(#wing)" d="M445 82L606 12 506 145Z"/>
+  </g>
+  <path d="M445 83L582 24 508 139Z" fill="url(#hatch)" opacity=".45"/>
+  <path d="M420 72L590 18 395 57 360 49 435 42 379 51Z" fill="#c7dcfc"/>
+  <path fill="#164ea9" d="M454 86L510 138 537 101 510 125Z"/>
+  <path d="M362 50L572 19M423 77L440 79M437 77L531 44M430 112L446 86" stroke="#2b5b98" stroke-width="1.3"/>
+  <path d="M458 83L592 20 508 140M469 97L507 137M489 86L551 48" stroke="#ecf7ff" stroke-width="1.4"/>
+  <g stroke="#3b68a5" stroke-width="1.1">
+    <path d="M453 147l-10 16m21-28-30 41M357 39l95-14M471 28l66-13M324 53l-49 8M350 61l-25 7M581 57l42-50M528 129l18-23"/>
+    <path d="M324 32l88-7m-92 18 62-8M430 130l-34 47m41-43-12 18M520 135l-22 24"/>
+  </g>
+  <!-- A sharpened pencil alongside the book. -->
+  <g transform="translate(367 351) rotate(-16)">
+    <path fill="#a1b7d2" opacity=".42" d="M-20 6L32-7H235L246 1 237 9 31 13Z"/>
+    <path fill="#fff6df" stroke="#19314c" stroke-width="1.8" d="M0 0L34-9H234Q246 0 234 9H34Z"/>
+    <path fill="#132d47" d="M0 0L12-4L15 4ZM34-9H218V9H34Q27 7 35 3Q28 0 36-3Q30-7 34-9Z"/>
+    <path fill="#1e59b2" d="M35-3H218V3H35Q28 0 35-3Z"/>
+    <path fill="#789ac4" d="M38-8H215V-5H36Z"/>
+    <path fill="#8aa2c5" d="M208-9H222V9H208Z"/>
+    <path fill="#264367" d="M222-9H234Q245 0 234 9H222Z"/>
+    <path d="M44-6H193M218-8V7M211-7V6M66 6H96M186 6H200M19 1L32 4" stroke="white" stroke-width="1.1"/>
+  </g>
+</svg>

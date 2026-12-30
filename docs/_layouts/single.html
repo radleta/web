@@ -20,11 +20,10 @@ layout: site
             <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
             {% if page.tag %}<span class="p-category">{{ page.tag | escape }}</span>{% endif %}
           </p>
-        {% elsif section == 'about' or section == 'resume' %}
+        {% elsif section == 'resume' %}
           <p class="credit">{{ site.author.display_name | escape }}</p>
         {% endif %}
       </div>
-      {% if section == 'about' %}<img class="portrait" width="156" height="156" alt="{{ site.author.display_name | escape }}" src="{{ site.author.avatar | relative_url }}">{% endif %}
       {% if section == 'resume' %}{% include formats.html %}{% endif %}
     </header>
     <div class="story-copy">
