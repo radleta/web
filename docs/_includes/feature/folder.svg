@@ -22,7 +22,7 @@
       <path d="M1 10h88M1 13h69" stroke="#1b3756" stroke-width="2.6"/>
       <path d="M0 21h52M1 24h69M1 34h182M0 41h143M0 45h164M0 50h152M0 55h106M0 68h154" stroke="#7492b1"/>
       <path d="M0 63h57" stroke="#24589b" stroke-width="3"/>
-      <g transform="translate(125 0) scale(.222)">{% include home/rca.svg %}</g>
+      <svg x="115" y="-6" width="66" height="27" viewBox="0 0 252 103">{% include home/rca.svg %}</svg>
     </g>
     <path d="M52 210 59 96H112L126 113H319L309 222H66Q53 221 52 210Z" fill="#8ab1dd" stroke="#122f54" stroke-width="1.6"/>
     <path d="M54 214 64 101 113 101 127 116 320 115 310 215Q309 222 301 222H63Z" fill="#c0d9f5" stroke="#1b385b" stroke-width="1.3"/>

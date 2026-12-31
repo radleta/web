@@ -1,55 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 384" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <title>Architect’s sketchbook, a bridge in blue ink and a folded paper plane</title>
   <defs>
-    <linearGradient id="paper" x1="0" y1=".4" x2="1" y2=".2">
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="92" y1="302" x2="283" y2="217">
       <stop stop-color="#e9f0f9"/><stop offset=".06" stop-color="#fbfdff"/><stop offset=".77" stop-color="#fff"/><stop offset=".94" stop-color="#edf3fa"/><stop offset="1" stop-color="#b0c5e1"/>
     </linearGradient>
-    <linearGradient id="right" x1="0" y1=".4" x2="1" y2=".1">
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="283" y1="217" x2="478" y2="131">
       <stop stop-color="#90acd0"/><stop offset=".14" stop-color="#eff5fc"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#edf3fa"/>
     </linearGradient>
     <linearGradient id="wing" x1=".46" y1="0" x2=".62" y2="1">
       <stop stop-color="#98bcf2"/><stop offset="1" stop-color="#225bc0"/>
     </linearGradient>
-    <pattern id="ruled" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="skewX(17) rotate(-8)">
-      <path d="M0 11V0H13" stroke="#517dbc" stroke-width=".64" opacity=".54"/>
-    </pattern>
     <pattern id="hatch" width="5" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
       <path d="M.2 0v6m1-4v3" stroke="#1a3d65" stroke-width=".7"/>
     </pattern>
-    <pattern id="marks" width="26" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-      <path d="M0 11V0M5 0v4m5 2V0m5 0v4m5 2V0m3 2V0" stroke="#2355a1" stroke-width="1"/>
+    <pattern id="marks" width="25" height="13" patternUnits="userSpaceOnUse" x="-12" y="44">
+      <path d="M1 10V0M6 0v4m5 2V0m5 0v4m5 2V0" stroke="#2355a1" stroke-width="1"/>
     </pattern>
   </defs>
   <!-- Long dry strokes under the cloth cover. -->
   <g fill="#5d86bc">
-    <path opacity=".11" d="M5 296q148-21 228-31L95 281l343-48 155 23-56 3 74 2-152 23 62-6-162 48-33 25-184 17 94-15-206-24 62-6Z"/>
-    <path opacity=".2" d="M56 305l418-62 81 17-91 14 101-10-246 70-20 14-192-11 53-3Z"/>
-    <path opacity=".33" d="M23 306l118-10-81 6 50-2Zm14 20 70 3-32 2Zm75 17 115 4-65 1Zm362-73 138-14-104 14Zm-91 28 173-24-87 17Zm-68 54 93-17-30 10Z"/>
+    <path opacity=".11" d="M5 296q148-21 228-31L95 281l343-48 155 23-56 3 74 2-152 23 62-6L333 320 367 319 142 351 176 344 30 329 92 323Z"/>
+    <path opacity=".2" d="M56 305l418-62 81 17-91 14 101-10L336 311 297 318 114 342 160 334Z"/>
+    <path opacity=".33" d="M23 306l118-10-81 6 50-2Zm14 20 70 3-32 2Zm75 17 115-15-65 12Zm362-73 138-14-104 14Zm-91 28 173-24-87 17Zm-68 28 93-17-30 10Z"/>
   </g>
   <g stroke="#92aac8" stroke-width="1">
-    <path d="M4 312q74-10 134-10M40 321l50 3M75 336l72 4m22 3 125 8M437 303l148-29m-92-6 129-14M172 358l57-5"/>
-    <path d="M42 333l45 3m-12-4 45 5m-72-19-30 3M376 358l69-14m79-54 98-30M180 360l107-10"/>
+    <path d="M4 312q74-10 134-10M40 321l50 3M75 336l72 4m22 3 125-17M437 303l148-29m-92-6 129-14M172 358l57-5"/>
+    <path d="M42 333l45 3m-12-4 45 5m-72-19-30 3M376 358l69-14m79-54 98-30M180 360l107-10M302 328l65-10"/>
   </g>
-  <path fill="#192c42" stroke="#13263c" stroke-width="2" d="M24 134Q140 97 245 114Q271 100 304 95L441 76Q456 73 463 88L542 257L535 277Q419 300 318 345Q304 351 276 343L99 332Q91 331 87 322Z"/>
-  <path fill="#1a55a4" d="M25 136Q115 105 240 116L448 77L541 258Q385 292 318 328L286 339L100 321Z"/>
-  <path fill="#f8fbfe" stroke="#203555" stroke-width="1.6" d="M35 135L99 319Q211 308 296 337Q343 308 528 264L521 249Q486 173 443 89Q304 93 246 122Q157 100 35 135Z"/>
-  <path fill="#bbccdf" d="M102 314Q233 300 290 337L287 325Q220 294 102 314M298 315Q336 287 521 252L526 261Q389 286 298 335Z"/>
-  <path fill="url(#hatch)" opacity=".5" d="M108 316Q215 307 293 325V334Q231 311 108 316M298 326Q365 286 523 256L528 264Q363 302 297 335Z"/>
+  <!-- The boards, page edges and fold share the same receding edges. -->
+  <path fill="#192c42" stroke="#13263c" stroke-width="2" d="M24 129L229 99Q235 99 238 101Q241 98 248 97L441 69Q447 68 450 74L553 261V271Q553 274 549 274L337 304Q322 313 304 309L99 339Q93 340 91 334L24 139Z"/>
+  <path fill="#1a55a4" d="M25 130L236 101L447 71L552 262Q554 266 547 267L335 297Q322 305 303 301L98 331Q93 332 91 327Z"/>
+  <path fill="#f8fbfe" stroke="#203555" stroke-width="1.6" d="M34 132L33 141L98 328C153 320 231 306 283 302Q309 300 317 306Q321 309 326 304Q334 297 356 293C406 284 476 275 538 267L537 257L438 74L237 113Z"/>
+  <path fill="#bbccdf" d="M100 319Q259 292 287 293Q309 292 319 299Q329 287 359 284L537 257V263Q387 282 355 289Q329 295 321 307Q311 296 282 299Q245 299 100 323Z"/>
+  <path fill="url(#hatch)" opacity=".4" d="M100 316Q236 291 287 289L319 296L356 281L537 255V266Q400 283 356 292Q331 296 322 306Q311 297 282 301Q241 303 100 327Z"/>
   <g stroke="#2c425f">
-    <path d="M96 310Q240 293 295 329Q351 289 529 255M103 317Q212 300 286 332M312 325Q381 294 525 260M37 142l59 166" stroke-width="1.2"/>
-    <path d="M99 313Q158 302 221 310M249 317q24 5 43 16M276 328l13 7M336 311l75-26M458 275l64-12M97 322l67-3M211 327l64 12" stroke-width=".8"/>
+    <path d="M100 322C160 313 224 301 281 295Q308 293 319 302Q327 292 355 287C406 278 476 269 537 261M35 141L99 322" stroke-width="1.2"/>
+    <path d="M101 325Q260 298 283 299Q302 298 314 303M330 298Q350 288 462 275M473 273L534 264M109 329L175 319M279 305L302 304" stroke-width=".8"/>
   </g>
-  <!-- Pages drawn across the binding. -->
-  <path fill="url(#paper)" stroke="#203751" stroke-width="2" d="M34 131Q148 89 241 119L296 325Q239 284 97 308Z"/>
-  <path fill="url(#right)" stroke="#203751" stroke-width="2" d="M241 119Q274 96 345 90Q403 85 440 71L526 249Q370 273 296 325Z"/>
-  <path fill="url(#ruled)" opacity=".71" d="M47 137Q159 100 234 124L281 306Q207 277 103 297ZM251 124Q287 101 349 99L436 84L511 241Q348 267 303 307Z"/>
-  <path fill="#5072a7" opacity=".18" d="M220 115L241 120 295 324 273 311Z"/>
-  <g stroke="#3e6190">
-    <path d="M42 136Q162 99 232 122M99 300Q205 283 279 310M249 122Q270 105 349 95M297 317Q352 280 515 243M245 127l50 188" stroke-width=".9"/>
-    <path d="M62 151L112 288M118 292Q189 282 250 299M257 133L302 305M300 314Q375 269 507 246" stroke-width=".75"/>
+  <!-- A shallow curl into the gutter at both ends of the spread. -->
+  <path fill="url(#paper)" stroke="#203751" stroke-width="2" d="M34 132C94 123 161 111 205 107Q229 105 237 113L319 298Q309 288 280 291C227 296 151 310 100 318Z"/>
+  <path fill="url(#right)" stroke="#203751" stroke-width="2" d="M237 113Q241 104 266 99C309 91 383 81 438 74L537 257C473 266 400 274 353 283Q325 288 319 298Z"/>
+  <path stroke="#3e6190" stroke-width=".9" d="M42 135Q169 114 199 112M106 312Q239 289 277 287M249 111Q262 104 322 95M322 289Q337 279 406 271M241 117L318 290"/>
+  <!-- The graph paper follows each leaf into the fold. -->
+  <g stroke="#517dbc" stroke-width=".63" opacity=".26">
+    <path d="M46 139Q141 122.5 201 115.5 222 113 231 118M49.5 148.9Q145.1 132.3 205.1 125.3 226.3 122.9 235.3 127.8M53 158.8Q149.3 142.2 209.3 135.3 230.6 132.8 239.7 137.7M56.6 168.9Q153.6 152.1 213.6 145.3 234.9 142.8 244.1 147.7M60.2 179Q157.8 162.2 217.8 155.4 239.3 153 248.5 157.8M63.8 189.3Q162.1 172.3 222.1 165.6 243.7 163.2 253 168M67.5 199.6Q166.4 182.5 226.4 175.9 248.2 173.5 257.5 178.2M71.2 210Q170.8 192.9 230.8 186.3 252.7 183.9 262.1 188.6M74.9 220.5Q175.2 203.3 235.2 196.7 257.2 194.3 266.7 199M78.7 231.1Q179.7 213.8 239.7 207.3 261.8 204.9 271.3 209.5M82.5 241.8Q184.2 224.4 244.2 218 266.4 215.6 276 220.2M86.3 252.6Q188.7 235.1 248.7 228.7 271.1 226.4 280.7 230.9M90.2 263.4Q193.3 245.8 253.3 239.6 275.8 237.2 285.5 241.7M94.1 274.4Q197.9 256.7 257.9 250.5 280.5 248.2 290.3 252.6M98 285.5Q202.6 267.7 262.6 261.6 285.3 259.3 295.2 263.7M102 296.7Q207.3 278.8 267.3 272.7 290.1 270.4 300.1 274.8M106 308Q212 290 272 284 295 281.7 305 286"/>
+    <path d="M46 139L106 308M58.3 136.9L119.3 305.8M70.7 134.8L132.5 303.6M83 132.7L145.8 301.4M95.3 130.7L159.1 299.3M107.7 128.7L172.3 297.2M120 126.8L185.6 295.2M132.3 124.9L198.9 293.2M144.7 123L212.1 291.3M157 121.2L225.4 289.5M169.3 119.5L238.7 287.8M181.7 117.9L251.9 286.2M194 116.3L265.2 284.7M206.3 115L278.5 283.5M218.7 114.8L291.7 283.3M231 118L305 286"/>
+    <path d="M249 117Q255 110.6 278 106 342 94 433 83M253.4 126.8Q259.4 120.4 282.6 115.8 347.4 103.8 438.3 92.7M257.8 136.7Q263.9 130.4 287.2 125.8 352.9 113.6 443.6 102.5M262.3 146.7Q268.4 140.4 291.8 135.8 358.4 123.5 448.9 112.4M266.8 156.8Q273 150.5 296.5 145.9 364 133.6 454.3 122.3M271.3 167Q277.6 160.7 301.2 156.1 369.7 143.7 459.8 132.4M275.9 177.2Q282.2 171 306 166.4 375.3 153.9 465.3 142.5M280.5 187.6Q286.9 181.3 310.8 176.8 381.1 164.1 470.8 152.7M285.2 198Q291.6 191.8 315.6 187.2 386.8 174.5 476.4 163M289.9 208.5Q296.4 202.4 320.5 197.8 392.7 185 482 173.4M294.6 219.2Q301.2 213 325.4 208.5 398.6 195.6 487.7 183.9M299.4 229.9Q306.1 223.8 330.4 219.2 404.5 206.2 493.5 194.5M304.2 240.7Q311 234.6 335.4 230.1 410.5 217 499.3 205.2M309.1 251.6Q315.9 245.6 340.5 241 416.5 227.8 505.1 216M314 262.7Q320.9 256.6 345.6 252.1 422.6 238.8 511 226.9M319 273.8Q325.9 267.7 350.8 263.2 428.8 249.8 517 237.9M324 285Q331 279 356 274.5 435 261 523 249"/>
+    <path d="M249 117L324 285M261.3 110.3L337.3 278.8M273.5 106.9L350.5 275.5M285.8 104.6L363.8 273.2M298.1 102.4L377.1 271M310.3 100.3L390.3 268.8M322.6 98.3L403.6 266.6M334.9 96.4L416.9 264.5M347.1 94.5L430.1 262.5M359.4 92.7L443.4 260.4M371.7 91L456.7 258.4M383.9 89.3L469.9 256.5M396.2 87.6L483.2 254.6M408.5 86L496.5 252.7M420.7 84.5L509.7 250.8M433 83L523 249"/>
   </g>
   <!-- Suspension bridge, pencil construction lines and dimension ticks. -->
-  <g transform="matrix(.98 -.08 .3 .94 62 171)">
+  <g transform="matrix(1 -.122 .36 .93 64 176)">
     <path d="M-2 80Q65 63 141 70T173 72L174 87Q86 71 0 94Z" fill="#bfd5ed" opacity=".7"/>
     <g stroke="#7297c8" stroke-width=".88">
       <path d="M5 17H155M14 84L163 83M-3 55L165 53M40-9L38 106M116-17L118 103M44 9L142 9M4 43L156 44M3 94L151 93"/>
@@ -66,16 +66,16 @@
     <path stroke="#334c70" stroke-width="1.4" d="M12 89h39m23-2 16-1m13 0 36-3m-15 5 37-2M55 91l28-2m-55 6h21M2 96h15M138 78h26M50 75l52-2"/>
   </g>
   <!-- A measured drawing on the facing page. -->
-  <g transform="matrix(1 -.265 .38 .85 316 248)">
+  <g transform="matrix(1 -.14 .417 .825 332 226)">
     <path d="M-12-15H130V50H-12Z" fill="#dce9ff" opacity=".65"/>
-    <path d="M-10 14H146M-4 38H135M55-29V62M95-35V53" stroke="#7395c8" stroke-width=".95" stroke-dasharray="3 5"/>
+    <path d="M-10 14H146M-4 38H135M55-29V42M95-30V42" stroke="#7395c8" stroke-width=".95" stroke-dasharray="3 5"/>
     <path d="M-10 19L112-20 60 36 41 16 24 24 26 16ZM26 16L112-20 41 16M32 24L45 20M24 24L35 15" stroke="#4774ad" stroke-width="1.65"/>
     <path fill="url(#marks)" d="M-12 44H132V54H-12Z"/>
   </g>
-  <path d="M216 309l19 6 13 43-12-4-8 11Z" fill="#1857c8"/>
-  <path d="M235 317l10 38-8-3-5 4Z" fill="#0a397e"/>
+  <path d="M211 304L231 301 251 357 238 352 230 363Z" fill="#1857c8"/>
+  <path d="M231 302L248 354 238 350 234 355Z" fill="#0a397e"/>
   <!-- The fold leaves the plan behind. -->
-  <path d="M351 239C450 128 244 247 281 146C312 63 474 179 432 206C403 225 375 155 454 101" stroke="#2962ba" stroke-width="2.2" stroke-dasharray="6 8"/>
+  <path d="M348 236C446 128 244 247 281 146C312 63 478 155 449 179C420 203 380 155 454 101" stroke="#2962ba" stroke-width="2.2" stroke-dasharray="6 8"/>
   <path d="M420 137Q436 108 468 91L451 105Q431 118 420 137Z" fill="#1c5cc1"/>
   <g stroke="#162e4d" stroke-width="1.9">
     <path fill="#f7fbff" d="M353 48L606 12 506 145 467 94 424 118 420 73Z"/>
