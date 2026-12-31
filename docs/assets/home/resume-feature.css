@@ -69,7 +69,9 @@ main .alias {position:absolute;inset:0 auto auto 0}
 }
 .actions .open-viewer:hover {background:#123d88;text-decoration:none}
 .actions .skip-files {gap:.37em}
-.pop-up {width:100%;overflow:visible}
+.book-scene {position:relative;width:100%}
+.pop-up {display:block;width:100%;overflow:visible}
+.book-scene canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
 /* One generous link to the real Visualizer. */
 .screening {
@@ -211,10 +213,10 @@ main .portfolio svg[role] {width:252px;height:103px}
 @media (max-width: 800px) {
   .frontispiece {
     grid-template-columns:minmax(0,1fr);
-    padding:1.25rem 0 clamp(44px,7vw,56px);
+    padding:clamp(1.25rem,4rem - 9vw,2.25rem) 0 clamp(44px,7vw,56px);
     gap:clamp(26px,5.2vw,41px);
   }
-  .pop-up {grid-row:1;width:min(94%,450px);justify-self:center}
+  .book-scene {grid-row:1;width:min(94%,450px);justify-self:center}
   .lead {width:min(100%,500px);justify-self:center}
   .frontispiece h1 {font-size:clamp(3.25rem,15.3vw,4.5rem);margin-top:.25em}
   .invitation {margin:.95em 0 1.35em;max-width:29em;line-height:1.65}
@@ -280,9 +282,12 @@ main .portfolio svg[role] {width:252px;height:103px}
   .more-views .spot {width:3em}
   .more-views a{font-size:.79rem}
 }
-/* Let the illustration settle after one pass. */
-@media (prefers-reduced-motion:no-preference){
-  .pop-up .current {animation:run-ink 3.6s .08s ease-out backwards}
+/* Leave space between the tip of the paper plane and the button on phones. */
+@media (max-width:620px) {
+  #motion {top:calc(100% - 7px);right:-5vw}
+}
+/* The paper plane and the chart draw once. The river has its own play control. */
+@media screen and (prefers-reduced-motion:no-preference){
   .pop-up .glide {transform-origin:130px 60px;animation:glide 1.8s cubic-bezier(.22,.75,.2,1) backwards}
   .pop-up .flight {animation:trail 1.85s ease-out backwards}
   .actions .open-viewer, .file-row a:first-child {transition:background .2s}
@@ -297,7 +302,6 @@ main .portfolio svg[role] {width:252px;height:103px}
   .career-preview.sweep .ink-window {animation:write-timeline 4.8s cubic-bezier(.22,.46,.46,1) var(--offset,0ms) both}
   .career-preview.sweep .live-chart .labels {animation:reveal-names 4.8s ease-out var(--offset,0ms) both}
 }
-@keyframes run-ink {from{stroke-dashoffset:366} to{stroke-dashoffset:0}}
 @keyframes glide {from{transform:translate(-54px,17px) rotate(-6deg)} to{transform:translate(0,0) rotate(0)}}
 @keyframes trail {from{stroke-dashoffset:42;opacity:.24} to{stroke-dashoffset:0;opacity:1}}
 @keyframes write-timeline {
@@ -318,7 +322,8 @@ main .portfolio svg[role] {width:252px;height:103px}
   .paper .frontispiece {grid-template-columns:1fr 1.1fr;gap:1rem;padding:0 0 1.25rem}
   .lead,.lead .invitation {font-size:10pt;line-height:1.45}
   .frontispiece h1 {font-size:30pt}
-  .pop-up {grid-row:auto;width:100%}
+  .book-scene {grid-row:auto;width:100%}
+  .book-scene canvas {display:none}
   .actions, .afterword, .more-views, .editions .file-row, .end nav, #launch, .format-note {display:none}
   .actions {display:block;min-height:0}
   .actions a {display:none}

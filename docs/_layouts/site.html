@@ -45,6 +45,7 @@
     <script type="module" src="{{ assets }}/signature.js"></script>
   {% elsif page.url == '/resume' %}
     <link rel="stylesheet" href="{{ assets }}/resume-feature.css">
+    <script type="module" src="{{ assets }}/resume-water.js"></script>
     <script type="module" src="{{ assets }}/resume-timeline.js"></script>
   {% elsif page.layout == 'about' %}
     <link rel="stylesheet" href="{{ assets }}/about.css">
@@ -69,8 +70,8 @@
           <a href="{{ link.url | relative_url | escape }}"{% if link.url == page.url or link.url == section_path %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
         {% endfor %}
       </nav>
-      {% if page.url == '/' %}
-        <button type="button" id="motion" aria-label="Pause signature motion" hidden>
+      {% if page.url == '/' or page.url == '/resume' %}
+        <button type="button" id="motion" aria-label="Pause {% if page.url == '/' %}signature{% else %}water{% endif %} motion" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="10"/>
             <path class="pause" d="M9.5 8.3v7.4m5-7.4v7.4"/>

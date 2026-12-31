@@ -19,7 +19,10 @@ social_description: "Watch my career in 30 seconds, follow a skill from one job 
         </a>
       </div>
     </div>
-    {% include feature/pop.svg %}
+    <div class="book-scene" aria-hidden="true">
+      {% include feature/pop.svg %}
+      <canvas></canvas>
+    </div>
   </section>
 
   <section class="screening" id="-what-sets-me-apart" aria-labelledby="timeline-heading">
