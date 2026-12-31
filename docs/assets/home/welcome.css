@@ -65,11 +65,31 @@
   text-decoration-color: currentColor;
 }
 .try-signature {
-  color: var(--copy);
   display: none;
 }
-.spread:has(#emblem:enabled) .try-signature {
-  display: inline;
+@media screen and (scripting: enabled) {
+  /* Keep the full sentence in the line layout when paused. The short
+     ending takes the comma's place without adding another character. */
+  .signature-reference {
+    white-space: nowrap;
+  }
+  .try-signature span {
+    white-space: normal;
+  }
+  .signature-stop {
+    display: inline-block;
+    inline-size: 0;
+  }
+  .try-signature {
+    display: inline;
+    visibility: hidden;
+  }
+  .spread:has(#emblem:enabled) .signature-stop {
+    visibility: hidden;
+  }
+  .spread:has(#emblem:enabled) .try-signature {
+    visibility: visible;
+  }
 }
 @media (max-width: 920px) {
   .spread {
@@ -110,6 +130,9 @@
   }
 }
 @media (max-width: 440px) {
+  .bio p:has(.try-signature) {
+    text-wrap: balance;
+  }
   .focus {
     column-gap: 0;
     grid-template-columns: minmax(0, 1fr) 49%;
@@ -121,9 +144,6 @@
 @media print {
   .focus {
     break-inside: avoid;
-  }
-  .spread:has(#emblem:enabled) .try-signature {
-    display: none;
   }
 }
 
