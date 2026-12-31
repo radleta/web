@@ -1,5 +1,6 @@
 import { Water } from './water.js';
 import { Strokes } from './strokes.js';
+import { flight } from './resume-flight.js';
 
 const { smooth, mix } = Strokes;
 const scene = document.querySelector('.book-scene');
@@ -148,10 +149,12 @@ function prepare() {
   ctx.scale(scale, scale);
   const image = ctx.createImageData(area.width * scale, area.height * scale);
   const setup = river(image, scale);
-  let paint;
+  const fly = flight(scene.querySelector('.pop-up'));
+  let paint,
+    seconds = 0;
   const frame = { travel: 0.22, seconds: 0, flowTime: Water.settled, energy: 0 };
   return (dt) => {
-    // Spread setup across frames while the plane arrives. Pausing also stops setup.
+    // Prepare the water over several frames. Pause stops setup as well.
     if (!paint) {
       const until = performance.now() + 4;
       do {
@@ -159,9 +162,16 @@ function prepare() {
       } while (!paint && performance.now() < until);
       return;
     }
-    frame.seconds += dt;
+    if (!dt) return;
+    seconds += dt;
+    // A gentle push off the paper on first play, then a continuous circuit.
+    fly(seconds - 0.9 * (1 - Math.max(0, 1 - seconds / 2.5) ** 2));
+    // Let the plane bank smoothly between the more expensive water frames.
+    const elapsed = seconds - frame.seconds;
+    if (elapsed < 0.031) return;
+    frame.seconds = seconds;
     const breath = Math.sin(0.81 * frame.seconds + 0.33 * Math.sin(0.31 * frame.seconds));
-    frame.travel = (frame.travel + dt * (0.054 + 0.006 * breath)) % 1;
+    frame.travel = (frame.travel + elapsed * (0.054 + 0.006 * breath)) % 1;
     paint(frame);
     ctx.putImageData(image, area.x * scale, area.y * scale);
     falls(ctx, frame.seconds);
@@ -183,7 +193,7 @@ function start() {
 
   function tick(now) {
     const elapsed = last === undefined ? 0 : (now - last) / 1000;
-    if (last === undefined || elapsed >= 0.031) {
+    if (last === undefined || elapsed >= 0.015) {
       last = now;
       render(Math.min(0.1, elapsed));
     }
@@ -198,7 +208,7 @@ function start() {
       request = requestAnimationFrame(tick);
     }
     motion.classList.toggle('paused', !playing);
-    motion.title = playing ? 'Pause water motion' : 'Play water motion';
+    motion.title = playing ? 'Pause plane and water' : 'Play plane and water';
     motion.setAttribute('aria-label', motion.title);
   }
 
