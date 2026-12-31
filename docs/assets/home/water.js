@@ -54,6 +54,14 @@ export const Water = (() => {
     [236, 254, 255],
   ];
   const band = (value, r) => exp(-((value / r) ** 2));
+  function put(out, o, colors, q, a) {
+    out[o] = 21 + (colors[q] - 21) * a;
+    out[o + 1] = 32 + (colors[q + 1] - 32) * a;
+    out[o + 2] = 44 + (colors[q + 2] - 44) * a;
+  }
+  function dry(out, o, tint) {
+    put(out, o, cobalt[4], 0, tint);
+  }
   function palette(table, source, target, gain) {
     for (let i = 0; i < 256; i++) {
       const v = i < 128 ? i / 32 : 4 + ((i - 128) * 4) / 127,
@@ -183,11 +191,6 @@ export const Water = (() => {
       shine = new Float32Array(count),
       current = new Float32Array(count);
     const stride = 2 * (count + 1);
-    function put(out, o, q, a) {
-      out[o] = 21 + (colors[q] - 21) * a;
-      out[o + 1] = 32 + (colors[q + 1] - 32) * a;
-      out[o + 2] = 44 + (colors[q + 2] - 44) * a;
-    }
     function paint(out, frame) {
       if (!map) {
         const until = performance.now() + 5;
@@ -201,7 +204,7 @@ export const Water = (() => {
       palette(colors, cobalt, charge, energy);
       // No phase of the light map is visible on the dry signature.
       if (!map || flowTime <= 0) {
-        for (let i = 0; i < wet; i++) put(out, offset[i] * 4, 128 << 2, tint[i] / 255);
+        for (let i = 0; i < wet; i++) put(out, offset[i] * 4, colors, 128 << 2, tint[i] / 255);
         return;
       }
       const phase = 2 * PI * travel;
@@ -225,7 +228,7 @@ export const Water = (() => {
         const gap = front - contact[i];
         const o = offset[i] * 4;
         if (gap <= -0.005) {
-          put(out, o, 128 << 2, tint[i] / 255);
+          put(out, o, colors, 128 << 2, tint[i] / 255);
           continue;
         }
         const t = at[i] * count,
@@ -266,10 +269,10 @@ export const Water = (() => {
         }
         const tone = 0.5 + depth * (value - 0.5) * (0.86 + energy * 0.2 + 0.028 * breath) + lip;
         const q = min(255, max(0, (128 + (tone - 0.5) * 255) | 0)) << 2;
-        put(out, o, q, (tint[i] / 255) * (1 - depth * occlusion[i]));
+        put(out, o, colors, q, (tint[i] / 255) * (1 - depth * occlusion[i]));
       }
     }
     return paint;
   }
-  return { create, settled };
+  return { create, settled, dry };
 })();

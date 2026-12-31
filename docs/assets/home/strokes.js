@@ -191,7 +191,7 @@ export const Strokes = (() => {
       p.b = sum / r;
     }
   }
-  function plate(svg, dpi) {
+  function masks(svg, dpi) {
     const w = width * dpi,
       h = height * dpi;
     const mask = document.createElement('canvas');
@@ -209,11 +209,16 @@ export const Strokes = (() => {
       ctx.fillStyle = n < 7 ? '#000' : n < 14 ? '#fff' : '#f00';
       ctx.fill(paths[n]);
     }
-    const maskData = ctx.getImageData(0, 0, w, h).data;
+    const ink = ctx.getImageData(0, 0, w, h);
     ctx.clearRect(-margin, -margin, width, height);
     for (const path of paths.slice(16)) ctx.fill(path);
     const stemData = ctx.getImageData(0, 0, w, h).data;
     mask.width = mask.height = 1;
+    return { ink, stemData };
+  }
+  function plate(svg, dpi) {
+    const { ink, stemData } = masks(svg, dpi);
+    const { width: w, height: h, data: maskData } = ink;
     banks(maskData, w, dpi);
     const r = indexFor(initial),
       blue = indexFor(loop),
@@ -316,5 +321,5 @@ export const Strokes = (() => {
       prepare,
     };
   }
-  return { plate, closest, clamp, smooth, mix, width, height, margin };
+  return { masks, plate, closest, clamp, smooth, mix, width, height, margin };
 })();

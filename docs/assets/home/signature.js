@@ -19,7 +19,7 @@ const duration = 3.44;
 const rest = 0.42;
 const pointer = { x: 0, y: 0, u: 0, v: 0, strength: 0 };
 const target = { ...pointer };
-let renderer, stage, request;
+let paint, renderer, stage, request;
 let last = null;
 // Let the browser locate a fragment before preparing an offscreen canvas.
 let visible = !location.hash;
@@ -175,7 +175,7 @@ function track(event) {
     return;
   const p = position(event);
   const strength = 1 - smooth((Math.hypot(p.u, p.v * 0.67) - 0.72) / 0.98);
-  if (!strength) {
+  if (!strength || motion.contains(event.target)) {
     release();
     return;
   }
@@ -184,14 +184,23 @@ function track(event) {
 }
 
 function play(on) {
+  if (renderer === null) return; // Keep the SVG fallback after a canvas error.
   if (!on) enter();
-  if (on && visible && !renderer) {
+  if (visible && (!paint || (on && !renderer))) {
     try {
-      renderer = Paint.create(ink, drawing, light);
-      draw();
+      paint ??= Paint.prepare(ink, drawing, light);
+      if (on) {
+        renderer = paint.animate();
+        draw();
+      } else {
+        paint.still();
+      }
+      // Pause freezes the displayed frame, including an in-progress ripple.
+      document.body.classList.add('moving');
     } catch (error) {
       // Canvas may exist but still deny pixel reads. Leave the SVG and links available.
       finishOpening();
+      document.body.classList.remove('moving');
       renderer = null;
       playing = false;
       motion.hidden = true;
@@ -206,7 +215,6 @@ function play(on) {
   motion.setAttribute('aria-label', motion.title);
   emblem.disabled = !playing || !renderer;
   emblem.setAttribute('aria-label', emblem.disabled ? label : 'Send a ripple through the RCA signature');
-  document.body.classList.toggle('moving', Boolean(renderer) && (playing || !reduced.matches));
   schedule();
 }
 
@@ -274,7 +282,7 @@ function start() {
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible && playing && !renderer) play(true);
+    if (visible && !renderer) play(playing);
     else schedule();
   }).observe(emblem);
   window.addEventListener('resize', fit);

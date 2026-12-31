@@ -142,16 +142,36 @@ export const Paint = (() => {
     return warp;
   }
 
-  function create(svg, canvas, light) {
+  // Use the same pixel grid for the first still frame and the water. Only
+  // trace the brush and build the reflections when playback actually starts.
+  function prepare(svg, canvas, light) {
+    const dpi = window.innerWidth < 520 ? 3 : window.innerWidth > 1640 ? 5 : 4;
+    canvas.width = Strokes.width * dpi;
+    canvas.height = Strokes.height * dpi;
+    function still() {
+      const { ink, stemData } = Strokes.masks(svg, dpi);
+      const pixels = ink.data;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const alpha = pixels[i + 3],
+          over = stemData[i + 3];
+        if (!alpha && !over) continue;
+        // The dark stem is the last stroke, above the blue return.
+        const under = alpha * (1 - over / 255);
+        pixels[i + 3] = floor(under + over);
+        if (over) pixels[i] = (255 * under) / (under + over);
+        Water.dry(pixels, i, pixels[i] / 255);
+      }
+      canvas.getContext('2d').putImageData(ink, 0, 0);
+    }
+    return { still, animate: () => create(svg, canvas, light, dpi) };
+  }
+
+  function create(svg, canvas, light, dpi) {
     const ctx = canvas.getContext('2d'),
       glow = light.getContext('2d', { willReadFrequently: true });
     if (!ctx || !glow) return;
-    // The full desktop mask costs nearly twice as much per ripple on a phone.
-    const dpi = window.innerWidth < 520 ? 3 : window.innerWidth > 1640 ? 5 : 4;
     const plate = Strokes.plate(svg, dpi);
     const { w, h, count, offset, time, opacity } = plate;
-    canvas.width = w;
-    canvas.height = h;
     light.width = round(w / 7);
     light.height = round(h / 7);
     const still = ctx.createImageData(w, h),
@@ -159,12 +179,7 @@ export const Paint = (() => {
     const water = Water.create(plate),
       warp = displacement(plate);
     const src = still.data;
-    for (let i = 0; i < count; i++) {
-      const k = offset[i] * 4;
-      src[k] = 21;
-      src[k + 1] = 32;
-      src[k + 2] = 44;
-    }
+    for (let i = 0; i < count; i++) Water.dry(src, offset[i] * 4, 0);
     function bloom(energy) {
       if (energy < 0.035) {
         light.style.opacity = 0;
@@ -203,5 +218,5 @@ export const Paint = (() => {
       bloom(energy);
     };
   }
-  return { create };
+  return { prepare };
 })();
