@@ -11,7 +11,7 @@ main :is(img, svg) {
 h1 {
   white-space: normal;
   margin: 0;
-  font-family: Inter, Arial, sans-serif;
+  font-family: var(--sans);
   line-height: 1.45;
   word-spacing: normal;
   font-weight: 520;
@@ -103,10 +103,7 @@ figcaption {
 figcaption span {
   display: block;
   color: var(--muted);
-  font:
-    440 0.925rem/1.65 Inter,
-    Arial,
-    sans-serif;
+  font: 440 0.925rem/1.65 var(--sans);
   letter-spacing: 0;
 }
 .contents {

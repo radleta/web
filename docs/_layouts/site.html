@@ -18,6 +18,9 @@
   <link rel="icon" type="image/svg+xml" href="{{ assets }}/r3.svg">
   <link rel="preload" as="font" type="font/woff2" href="{{ assets }}/type/newsreader-display.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="{{ assets }}/type/inter.woff2" crossorigin>
+  {% if page.url == '/' or page.layout == 'about' or page.url == '/resume' %}
+    <link rel="preload" as="font" type="font/woff2" href="{{ assets }}/type/newsreader-italic.woff2" crossorigin>
+  {% endif %}
   <link rel="stylesheet" href="{{ assets }}/home.css">
   {% if page.url == '/' %}
     <link rel="stylesheet" href="{{ assets }}/welcome.css">

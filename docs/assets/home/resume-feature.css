@@ -39,7 +39,7 @@ main .alias {position:absolute;inset:0 auto auto 0}
 }
 .frontispiece h1 em {display:block;padding-top:.025em}
 .invitation {
-  font:400 clamp(1rem,1.35vw,1.21rem)/1.7 Inter,Arial,sans-serif;
+  font:400 clamp(1rem,1.35vw,1.21rem)/1.7 var(--sans);
   letter-spacing:-.013em;
   color:var(--copy);
   max-width:24em;
@@ -129,7 +129,7 @@ main .career-preview .fallback-compact {display:none}
   main .career-preview .fallback-compact {display:block}
   .career-preview .fallback-compact text {font-size:14px}
 }
-.career-preview text {font:470 14px Inter,Arial,sans-serif;fill:var(--soft)}
+.career-preview text {font:470 14px var(--sans);fill:var(--soft)}
 .career-preview .name {font-weight:540;fill:var(--white);paint-order:stroke;stroke:var(--night);stroke-width:3}
 .career-preview .ink-window {transform-box:view-box}
 .career-preview .underlay, .career-preview .glint {display:none}

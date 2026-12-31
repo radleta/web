@@ -1,36 +1,36 @@
+/* Preload the faces used in the opening view. If one arrives too late,
+   keep the fallback for this visit. Distinct names avoid a second swap
+   to a locally installed copy with different metrics. */
 @font-face {
-  font-family: Inter;
+  font-family: 'Site Inter';
   src: url(type/inter.woff2);
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
-  font-family: Newsreader;
+  font-family: 'Site Newsreader';
   src: url(type/newsreader-display.woff2);
   font-weight: 200 800;
-  font-display: swap;
+  font-display: optional;
 }
-
 @font-face {
-  font-family: Newsreader;
+  font-family: 'Site Newsreader';
   src: url(type/newsreader-italic.woff2);
   font-weight: 200 800;
   font-style: italic;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
-  font:
-    400 16px/1.5 Inter,
-    Arial,
-    sans-serif;
+  --sans: 'Site Inter', Arial, sans-serif;
+  --serif: 'Site Newsreader', Georgia, serif;
+  font: 400 16px/1.5 var(--sans);
   --paper: #fbfbfa;
   --ink: #15202c;
   --copy: #37424e;
   --muted: #596571;
   --rule: #d8dce0;
   --link: #214a94;
-  --serif: Newsreader, Georgia, serif;
   background: var(--paper);
 }
 * {
@@ -704,10 +704,7 @@ h1 {
   grid-row: 1;
 }
 .about h2 {
-  font:
-    560 clamp(15px, calc(var(--u) * 1.18), 18px) / 1.3 Inter,
-    Arial,
-    sans-serif;
+  font: 560 clamp(15px, calc(var(--u) * 1.18), 18px) / 1.3 var(--sans);
   letter-spacing: -0.02em;
   color: var(--copy);
 }

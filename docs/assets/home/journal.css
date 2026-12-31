@@ -67,9 +67,7 @@
   margin-top: 12px;
 }
 .journal .shelf h2 {
-  font:
-    550 var(--fine) / 1.35 Inter,
-    sans-serif;
+  font: 550 var(--fine) / 1.35 var(--sans);
   letter-spacing: 0.008em;
   color: var(--muted);
   padding: 0 0 12px;
@@ -197,9 +195,7 @@
   margin: 1.46em 0 0.45em;
 }
 .journal .story-copy h3 {
-  font:
-    595 1.14em/1.35 Inter,
-    sans-serif;
+  font: 595 1.14em/1.35 var(--sans);
   letter-spacing: -0.018em;
   margin: 1.72em 0 0.48em;
 }
@@ -419,9 +415,7 @@
   gap: 6px;
   min-height: 44px;
   width: fit-content;
-  font:
-    560 clamp(14px, 1.21vw, 16px) / 1.2 Inter,
-    sans-serif;
+  font: 560 clamp(14px, 1.21vw, 16px) / 1.2 var(--sans);
   letter-spacing: -0.015em;
   text-decoration: none;
 }
