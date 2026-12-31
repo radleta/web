@@ -6,6 +6,7 @@ adleta_richard_resume_full:
       path: "assets/downloads/adleta_richard_resume_full.md"
     - format: "pdf"
       path: "assets/downloads/adleta_richard_resume_full.pdf"
+      pages: 19
     - format: "docx"
       path: "assets/downloads/adleta_richard_resume_full.docx"
     - format: "odt"
@@ -21,6 +22,7 @@ adleta_richard_resume_condensed:
       path: "assets/downloads/adleta_richard_resume_condensed.md"
     - format: "pdf"
       path: "assets/downloads/adleta_richard_resume_condensed.pdf"
+      pages: 4
     - format: "docx"
       path: "assets/downloads/adleta_richard_resume_condensed.docx"
     - format: "odt"

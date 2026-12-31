@@ -1,0 +1,39 @@
+<svg class="portfolio" viewBox="0 0 380 265" width="380" height="265" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <title>Resume papers in a blue portfolio</title>
+  <defs>
+    <linearGradient id="cover" x1=".2" x2=".72" y1=".04" y2=".95">
+      <stop stop-color="#719bd3"/><stop offset=".4" stop-color="#295fa9"/><stop offset=".81" stop-color="#174585"/><stop offset="1" stop-color="#133154"/>
+    </linearGradient>
+    <linearGradient id="page" x1=".47" x2=".4" y2=".92"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f3f8ff"/><stop offset="1" stop-color="#adc5e2"/></linearGradient>
+    <pattern id="liner" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M2 0V4" stroke="#56789e" stroke-width=".6"/></pattern>
+  </defs>
+  <path d="M4 219 286 190 359 204 250 219 346 216 105 247 74 239 126 231Z" fill="#dce7f4"/>
+  <path d="M20 224 256 193 358 210 120 242Z" fill="url(#liner)"/>
+  <path d="M14 228l336-31M51 235l65-6m35 12 101-12m29-12 88-12M17 221l76-10m100 30 124-16M77 249l82-10m33-2 72-8" stroke="#7094bc" stroke-width=".85"/>
+  <g transform="rotate(-6 188 140)">
+    <path fill="#1c3a5c" stroke="#102d50" stroke-width="2" d="M52 214 32 53Q31 46 37 46H102L120 61H292Q296 61 297 65L311 215Q311 223 302 223H63Q53 222 52 214Z"/>
+    <path d="M43 67h246m-243 6h230M37 51h63l12 10M41 56h28" stroke="#82a9d4"/>
+    <path d="M62 81 272 35 299 202 73 209Z" fill="#b6cde7" stroke="#153656" stroke-width="1.4"/>
+    <path d="M64 63 269 20 308 201 73 216Z" fill="url(#page)" stroke="#183755" stroke-width="1.6"/>
+    <path d="M74 39 289 44 287 203 72 206Z" fill="#edf5ff" stroke="#173961" stroke-width="1.2"/>
+    <path d="M81 66l203-11M85 67h192" stroke="#7395c0"/>
+    <path d="M87 25 300 46 283 194 69 194Z" fill="url(#page)" stroke="#122d50" stroke-width="1.8"/>
+    <g transform="translate(99 46) rotate(6)">
+      <path d="M1 10h88M1 13h69" stroke="#1b3756" stroke-width="2.6"/>
+      <path d="M0 21h52M1 24h69M1 34h182M0 41h143M0 45h164M0 50h152M0 55h106M0 68h154" stroke="#7492b1"/>
+      <path d="M0 63h57" stroke="#24589b" stroke-width="3"/>
+      <g transform="translate(125 0) scale(.222)">{% include home/rca.svg %}</g>
+    </g>
+    <path d="M52 210 59 96H112L126 113H319L309 222H66Q53 221 52 210Z" fill="#8ab1dd" stroke="#122f54" stroke-width="1.6"/>
+    <path d="M54 214 64 101 113 101 127 116 320 115 310 215Q309 222 301 222H63Z" fill="#c0d9f5" stroke="#1b385b" stroke-width="1.3"/>
+    <path fill="url(#cover)" d="M53 211 72 114Q73 109 80 109H142L157 123 327 123Q332 123 331 130L311 214Q309 223 302 223H62Q52 223 53 211Z" stroke="#102c4c" stroke-width="2"/>
+    <path fill="url(#liner)" opacity=".44" d="M55 211L75 113H142L155 125H325L308 217H59Z"/>
+    <path stroke="#bbd9ff" d="M57 208 76 114 141 113 154 127H326L310 195M72 218h222l11-1m-232-96 58-2M61 215h56M69 213l111 1"/>
+    <path stroke="#112f57" d="M54 215 75 115M58 210l13-64m247-6-13 57m2 11-3 9-30 1m-10 2H73M90 111h47m16 14 115-1"/>
+    <path d="M79 184 88 137 159 137 151 184Z" fill="#14396d"/>
+    <path d="M82 179 90 140H155L148 179Z" fill="#f7fafe" stroke="#133557" stroke-width="1.4"/>
+    <path d="M92 151h48m-49 5h39m-40 6h49m-43 7h24" stroke="#4775aa" stroke-width="1.6"/>
+    <path d="M65 206h211M176 133h147M185 136h51m-135 67h72" stroke="#739fd3" stroke-width=".7"/>
+    <path stroke="#102d50" stroke-width="1" d="M25 60l13 99m-5-23 1 13M97 21l68 6M284 36l35 3M336 130l-18 74m11-25 7-25M55 226l72 1"/>
+  </g>
+</svg>

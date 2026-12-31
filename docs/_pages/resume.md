@@ -1,71 +1,109 @@
 ---
-layout: single
+layout: site
 title: "Resume"
-author_profile: true
-share: true
-toc: true
-sidebar:
-  nav:
-    - resume
+description: "Explore Richard C. Adleta’s interactive resume by role, project or skill. Watch the timeline or download the condensed or full resume in six formats."
+social_description: "Watch my career in 30 seconds, follow a skill from one job to the next or download a copy of my resume."
 ---
+{% assign viewer = 'https://resume.richardadleta.com/' %}
+{% capture out %}<svg class="arrow" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>{% endcapture %}
+<main id="main" tabindex="-1">
+  <section class="frontispiece" id="-welcome-im-richard-adleta" aria-labelledby="page-title">
+    <div class="lead">
+      <p class="author-name">{{ site.author.display_name | escape }}</p>
+      <h1 id="page-title">My resume, <em>off the page.</em></h1>
+      <p class="invitation">I built a viewer so you could follow a skill from one job to the next. That gave me <a href="{{ viewer }}#projects?detail=project-resume-viewer">one more project</a> to put on my resume.</p>
+      <div class="actions">
+        <a class="open-viewer" href="{{ viewer }}"><span><span class="verb">Open </span>interactive resume</span> {{ out }}</a>
+        <a class="skip-files" href="#downloads">Downloads
+          <svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v13M4 10l5 5 5-5"/></svg>
+        </a>
+      </div>
+    </div>
+    {% include feature/pop.svg %}
+  </section>
 
-## Welcome, I'm Richard Adleta!
-{: id="-welcome-im-richard-adleta"}
+  <section class="screening" id="-what-sets-me-apart" aria-labelledby="timeline-heading">
+    <span class="alias" id="core-strengths"></span>
+    <a class="watch" href="{{ viewer }}#visualizer">
+      <div class="trailer">
+        <h2 id="timeline-heading">My career in <em>30 seconds.</em></h2>
+        <span id="launch">
+          <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="16.8"/><path d="M14.5 10.5 25 18 14.5 25.5Z"/></svg>
+          Open Visualizer {{ out }}
+        </span>
+      </div>
+      <p id="timeline-legend">Follow my jobs above the line and my projects below it. Arrows show what’s still underway.</p>
+      <div class="career-preview" aria-hidden="true" data-name="{{ site.data.resume.basics.name | escape }}">
+        {% include feature/chart.html %}
+      </div>
+    </a>
+  </section>
 
-With over 20 years of experience in **software development**, **architecture**, and **technical leadership**, I've worn many hats—from building scalable, AI-driven platforms to guiding teams through complex challenges. But what truly drives me is **creating**—writing code, solving problems, and building innovative software that delivers real-world impact.
+  <nav class="more-views" id="-technologies--expertise" aria-label="More ways to explore my resume">
+    <span class="alias" id="&#xFE0F;-technologies--expertise"></span>
+    <a href="{{ viewer }}#infographic">
+      <svg class="spot" viewBox="0 0 72 60" width="72" height="60" aria-hidden="true">
+        <circle cx="34" cy="30" r="18" stroke="#bfd3eb" stroke-width="7"/>
+        <circle cx="34" cy="30" r="14" stroke="#254973" stroke-width="1.4"/>
+        <path stroke="#2657a6" stroke-width="2.6" d="M34 12V3m4 9 2-9m2 10 2-5m2 8 5-6m-2 9 5-4m-3 8 8-3m-7 7 12-2m-12 6 15 1m-15 3 12 4m-14 0 6 3m-9 0 5 5m-8-2 5 7m-8-5 3 7m-7-6 1 5"/>
+        <path stroke="#123255" stroke-width="1.75" d="M33 48v5m-4-6-2 7m-2-8-3 6m0-9-5 6m2-10-8 5m6-9-10 4m9-8-7 1m7-5-8-1m10-3-6-2m9-2-6-5m9 1-3-5m8 3-2-5"/>
+        <path d="M32 5Q15 6 9 22m34 33q8-2 16-12" stroke="#6991c7"/>
+      </svg>
+      <span>See the infographic</span> {{ out }}
+    </a>
+    <a href="{{ viewer }}#skills">
+      <svg class="spot" viewBox="0 0 72 60" width="72" height="60" aria-hidden="true">
+        <path d="M12 30C30 30 32 8 58 8M12 30C36 30 40 49 59 49M12 30H61" stroke="#194977" stroke-width="2"/>
+        <path d="M11 30C25 30 34 13 59 11M11 30C31 30 31 5 57 5M11 30C24 30 40 34 62 32M12 30C39 30 36 53 61 52" stroke="#6b9ad4"/>
+        <g fill="#d8e9ff" stroke="#103963" stroke-width="1.5">
+          <circle cx="12" cy="30" r="7"/><circle cx="58" cy="8" r="4"/><circle cx="61" cy="30" r="4"/><circle cx="58" cy="49" r="4"/>
+        </g>
+        <circle fill="#1857c8" cx="12" cy="30" r="4"/>
+      </svg>
+      <span>Explore my skills</span> {{ out }}
+    </a>
+    <a href="{{ viewer }}#projects">
+      <svg class="spot" viewBox="0 0 72 60" width="72" height="60" aria-hidden="true">
+        <g stroke="#183e6b" stroke-width="1.6">
+          <path fill="#3264a2" d="M6 38 37 29 66 39 33 53Z"/>
+          <path fill="#c2d8f3" d="M6 31 37 20 66 31 33 44Z"/>
+          <path fill="#fdfefe" d="M6 22 37 8 66 22 33 35Z"/>
+          <path d="M14 23 37 13 56 22 33 30ZM34 16l18 8M29 19l15 6m-22-4 16 7M13 28l18 9m9 2 15-6" stroke="#6694ce" stroke-width="1"/>
+        </g>
+        <path d="M6 19l12-6m-7 32 10 5m22-41 18 8m-14 36 16-8" stroke="#6c8fb9"/>
+      </svg>
+      <span>Browse my projects</span> {{ out }}
+    </a>
+  </nav>
 
-If you're looking for someone who thrives in **hands-on development**, while also bringing the experience and insight from leading high-performing teams, you've come to the right place.
-
-## **What Sets Me Apart?**
-{: id="-what-sets-me-apart"}
-
-### **Core Strengths:**
-
-- **Hands-On Problem Solver**: I love getting into the code, building systems from scratch, and solving technical challenges with efficiency and creativity.
-- **Architectural Expertise**: Expert in designing **scalable**, high-performance systems that seamlessly integrate modern technologies like **AI** and **cloud computing**.
-- **Leadership Backed by Experience**: While I'm focused on development, my experience as a **CTO** and **Lead Architect** gives me a unique understanding of the bigger picture, ensuring that every solution aligns with business goals.
-- **End-to-End Execution**: From system design to deployment, I'm involved at every stage—ensuring quality, performance, and innovation are at the forefront.
-
-## **Technologies & Expertise**<span id="&#xFE0F;-technologies--expertise"></span>
-{: id="-technologies--expertise"}
-
-I've honed my skills across a wide array of technologies, focusing on building robust, scalable solutions that meet real-world needs:
-
-- **Languages**: C#, JavaScript, TypeScript, SQL
-- **Frameworks**: ASP.NET MVC, .NET Core, Angular, React
-- **Cloud Platforms**: AWS (DynamoDB, Lambda, S3, Elastic Beanstalk, CloudFront)
-- **Databases**: SQL Server, PostgreSQL, DynamoDB, Redis
-- **DevOps**: Git, Jenkins, MSBuild, NAnt, PowerShell, CI/CD pipelines
-- **AI/LLM**: Integrated AI-driven automation systems for improved user experience
-
-<section id="downloads" markdown="1" aria-label="Resume downloads">
-
-## **Explore My Career**
-{: id="-explore-my-career"}
-
-Throughout my career, I've balanced **hands-on coding** with leadership roles. I've helped businesses grow and succeed by applying innovative, technology-driven solutions. Here are two ways to explore my journey:
-
-### [Condensed Resume]({{ site.baseurl }}/resume/condensed)
-
-A snapshot of my most impactful technical achievements and contributions, perfect for a quick overview.
-
-{% include formats-row.html edition="condensed" %}
-
-### [Full Resume]({{ site.baseurl }}/resume/full)
-
-A comprehensive deep dive into my career, including detailed insights into my technical work, leadership experience, and key projects.
-
-{% include formats-row.html edition="full" %}
-
-<p class="data-note">Both JSON files contain the complete resume data.</p>
-</section>
-
-## **Let's Collaborate**
-{: id="-lets-collaborate"}
-
-I'm eager to find new opportunities where I can focus on **building software** while leveraging my experience to drive meaningful results. Whether you're looking for a **skilled developer** who thrives on hands-on work or someone with **leadership experience** to bring a strategic perspective to your team, I'd love to connect.
-
-- Reach out on [LinkedIn](https://www.linkedin.com/in/radleta)
-- Check out my code on [GitHub](https://github.com/radleta)
-
-Let's build something **amazing** together.
+  <section id="downloads" tabindex="-1" aria-labelledby="-explore-my-career">
+    <div class="files-intro">
+      <h2 id="-explore-my-career" tabindex="-1">Downloads</h2>
+      {% include feature/folder.svg %}
+    </div>
+    <div class="editions">
+      {% assign kinds = 'condensed full' | split: ' ' %}
+      {% for kind in kinds %}
+        <section class="edition" aria-labelledby="{{ kind }}-resume">
+          <div class="edition-head">
+            <h3 id="{{ kind }}-resume">{{ kind | capitalize }} resume</h3>
+            <a href="{{ '/resume/' | append: kind | relative_url }}" aria-label="Read online, {{ kind }} resume">Read online
+              <svg class="arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h14m-5-5 5 5-5 5"/></svg>
+            </a>
+          </div>
+          {% if kind == 'condensed' %}
+            <p>Recent work and selected projects.</p>
+          {% else %}
+            <p>My work history, projects and skills in detail.</p>
+          {% endif %}
+          {% include formats-row.html edition=kind %}
+        </section>
+      {% endfor %}
+      <p class="format-note">Both JSON files contain the complete resume.</p>
+    </div>
+  </section>
+  <nav class="afterword" aria-label="Related pages" id="-lets-collaborate">
+    <a href="{{ '/about' | relative_url }}#-my-approach">Why I built the viewer {{ out }}</a>
+    <a href="{{ '/resume/timeline' | relative_url }}">Original timeline {{ out }}</a>
+  </nav>
+</main>

@@ -1,0 +1,20 @@
+{%- assign start = include.project.startDate -%}
+{%- assign finish = include.project.endDate -%}
+{%- assign fields = "startDate endDate" | split: " " -%}
+{%- for field in fields -%}
+  {%- assign value = include.project[field] -%}
+  {%- if value and value != "" -%}
+    {%- if forloop.last -%}
+      {%- if value == start -%}{%- break -%}{%- endif -%}
+      {%- if start and start != "" %} – {% else %}Completed {% endif -%}
+    {%- endif -%}
+    {%- case value.size -%}
+      {%- when 4 -%}{{ value }}
+      {%- when 7 -%}{{ value | append: "-01" | date: "%b %Y" }}
+      {%- else -%}{{ value | date: "%b %-d, %Y" }}
+    {%- endcase -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if start and start != "" -%}
+  {%- unless finish and finish != "" %} – Present{% endunless -%}
+{%- endif -%}

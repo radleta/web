@@ -65,6 +65,19 @@ convert_file() {
         echo "    - format: \"$format\"" >> "$STAGE_YML"
         echo "      path: \"$output_file\"" >> "$STAGE_YML"
 
+        # Show page counts only when we can read them from these exact files.
+        if [ "$format" == "pdf" ]; then
+            local pages=""
+            if command -v pdfinfo >/dev/null; then
+                pages=$(LC_ALL=C pdfinfo "$staged_file" | awk '/^Pages:/ {print $2}')
+            elif command -v mutool >/dev/null; then
+                pages=$(mutool show "$staged_file" trailer/Root/Pages/Count)
+            fi
+            if [[ "$pages" =~ ^[1-9][0-9]*$ ]]; then
+                echo "      pages: $pages" >> "$STAGE_YML"
+            fi
+        fi
+
         # second pass to strip the {#richard-adleta---senior-software-architect--full-stack-engineer} from markdown files
         if [ "$format" == "md" ]; then
             sed -i 's/{#richard-adleta---senior-software-architect--full-stack-engineer}//g' "$staged_file"

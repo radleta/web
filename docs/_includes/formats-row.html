@@ -6,9 +6,10 @@
     {% assign file = files | where: 'format', ext | first %}
     {% if file.path %}
       {% capture label %}{% case ext %}{% when 'docx' %}Word{% when 'md' %}Markdown{% else %}{{ ext | upcase }}{% endcase %}{% endcapture %}
-      <a href="{{ file.path | relative_url }}" download aria-label="Download {{ include.edition }} resume as {{ label }}">
+      {% capture count %}{% if ext == "pdf" and file.pages %} · {{ file.pages }} {% if file.pages == 1 %}page{% else %}pages{% endif %}{% endif %}{% endcapture %}
+      <a href="{{ file.path | relative_url }}" download aria-label="{{ label }}{{ count }}, download {{ include.edition }} resume">
         <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v10M5 8l4 4 4-4M3 15h12"/></svg>
-        {{ label }}
+        {{ label }}{% if count != empty %}<span class="count">{{ count }}</span>{% endif %}
       </a>
     {% endif %}
   {% endfor %}

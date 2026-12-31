@@ -15,19 +15,25 @@ automation, performance, and observability.
 
 ## Recent Projects
 
-**Educational Scheduling Platform** (May 2025 - Present) - Architecting
-and developing full-stack educational scheduling platform from inception
-using React 18.3, TypeScript 5.8, .NET 8, and PostgreSQL 17
+**[Resume Viewer](https://resume-viewer.richardadleta.com)** (Apr 15,
+2025 -- Present) - Designed and developed a prototype web application
+that showcases professional skills through an interactive resume
+platform. Built with React, Tailwind CSS, and a Zod-based schema system
+extending the JSON Resume standard. Features include responsive design,
+customizable deployment parameters, and dynamic data visualization
+components.
 
-**[claude-iterate](https://www.npmjs.com/package/claude-iterate)** (Oct
-2025 - Present) - Developed 8,578-line TypeScript CLI tool with strategy
-pattern architecture enabling autonomous AI agent workflows with dual
-execution modes (loop and iterative)
+**[mdite](https://www.npmjs.com/package/mdite)** (Oct 16, 2025 --
+Present) - Architected novel graph-based documentation system (6.4K LOC
+TypeScript) treating markdown files as connected nodes/edges, enabling
+system-wide validation and dependency analysis impossible with
+traditional tools
 
-**[mdite](https://www.npmjs.com/package/mdite)** (Oct 2025 - Present) -
-Architected novel graph-based documentation system (6.4K LOC TypeScript)
-treating markdown files as connected nodes/edges, enabling system-wide
-validation and dependency analysis impossible with traditional tools
+**[Model Context Protocol Implementation for
+Backlog.md](https://github.com/MrLesk/Backlog.md)** (Oct 13, 2025) -
+Authored complete Model Context Protocol (MCP) implementation as massive
+open-source contribution: 97 files changed, 6,620 insertions, 1,669
+deletions
 
 View all projects:
 [richardadleta.com/resume/full#projects](https://www.richardadleta.com/resume/full#projects)

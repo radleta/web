@@ -925,31 +925,11 @@
   ],
   "projects": [
     {
-      "name": "Educational Scheduling Platform",
-      "description": "Full-stack educational technology platform for Elementary Schools scheduling and compliance tracking. Bootstrapped passion project built with modern tech stack while exploring new opportunities.",
+      "name": "Resume Viewer",
+      "description": "Designed and developed a prototype web application that showcases professional skills through an interactive resume platform. Built with React, Tailwind CSS, and a Zod-based schema system extending the JSON Resume standard. Features include responsive design, customizable deployment parameters, and dynamic data visualization components.",
+      "url": "https://resume-viewer.richardadleta.com",
       "client": "Richard Adleta",
-      "startDate": "2025-05-30",
-      "highlights": [
-        "Architecting and developing full-stack educational scheduling platform from inception using React 18.3, TypeScript 5.8, .NET 8, and PostgreSQL 17",
-        "Implementing repository pattern with unit of work, comprehensive migration system (95+ DbUp migrations), and Zod schema validation for type safety",
-        "Building responsive single-page application with Tailwind CSS 4 and strict TypeScript configuration with focus on clean architecture",
-        "Designing PostgreSQL database schema supporting complex scheduling workflows and compliance tracking for elementary education",
-        "Active daily development with 280+ C# files and 318+ TypeScript files, deployed on Digital Ocean App Platform"
-      ]
-    },
-    {
-      "name": "claude-iterate",
-      "entity": "Richard Adleta",
-      "description": "TypeScript CLI tool enabling autonomous multi-step task execution with Claude Code through managed workspaces, reusable templates, and intelligent iteration loops. Developed collaboratively with Claude Code. Published to npm with comprehensive testing and verification framework.",
-      "url": "https://www.npmjs.com/package/claude-iterate",
-      "client": "Richard Adleta",
-      "startDate": "2025-10-10",
-      "highlights": [
-        "Developed 8,578-line TypeScript CLI tool with strategy pattern architecture enabling autonomous AI agent workflows with dual execution modes (loop and iterative)",
-        "Published to npm with 228 passing Vitest tests achieving 100% mocked external dependencies and deterministic CI/CD without real API calls",
-        "Implemented three-tier verification system (quick/standard/deep) with evidence-based prompts and automatic resume-on-fail capabilities ensuring work quality",
-        "Architected extensible mode factory with template manager and 4-layer configuration hierarchy (CLI > Workspace > Project > User) following git-style interface patterns"
-      ]
+      "startDate": "2025-04-15"
     },
     {
       "name": "mdite",
@@ -979,11 +959,33 @@
       ]
     },
     {
-      "name": "Resume Viewer",
-      "description": "Designed and developed a prototype web application that showcases professional skills through an interactive resume platform. Built with React, Tailwind CSS, and a Zod-based schema system extending the JSON Resume standard. Features include responsive design, customizable deployment parameters, and dynamic data visualization components.",
-      "url": "https://resume-viewer.richardadleta.com",
+      "name": "Educational Scheduling Platform",
+      "description": "Full-stack educational technology platform for Elementary Schools scheduling and compliance tracking. Bootstrapped passion project built with modern tech stack while exploring new opportunities.",
       "client": "Richard Adleta",
-      "startDate": "2025-04-15"
+      "startDate": "2025-05-30",
+      "endDate": "2025-11",
+      "highlights": [
+        "Architecting and developing full-stack educational scheduling platform from inception using React 18.3, TypeScript 5.8, .NET 8, and PostgreSQL 17",
+        "Implementing repository pattern with unit of work, comprehensive migration system (95+ DbUp migrations), and Zod schema validation for type safety",
+        "Building responsive single-page application with Tailwind CSS 4 and strict TypeScript configuration with focus on clean architecture",
+        "Designing PostgreSQL database schema supporting complex scheduling workflows and compliance tracking for elementary education",
+        "Active daily development with 280+ C# files and 318+ TypeScript files, deployed on Digital Ocean App Platform"
+      ]
+    },
+    {
+      "name": "claude-iterate",
+      "entity": "Richard Adleta",
+      "description": "TypeScript CLI tool enabling autonomous multi-step task execution with Claude Code through managed workspaces, reusable templates, and intelligent iteration loops. Developed collaboratively with Claude Code. Published to npm with comprehensive testing and verification framework.",
+      "url": "https://www.npmjs.com/package/claude-iterate",
+      "client": "Richard Adleta",
+      "startDate": "2025-10-10",
+      "endDate": "2025-10-30",
+      "highlights": [
+        "Developed 8,578-line TypeScript CLI tool with strategy pattern architecture enabling autonomous AI agent workflows with dual execution modes (loop and iterative)",
+        "Published to npm with 228 passing Vitest tests achieving 100% mocked external dependencies and deterministic CI/CD without real API calls",
+        "Implemented three-tier verification system (quick/standard/deep) with evidence-based prompts and automatic resume-on-fail capabilities ensuring work quality",
+        "Architected extensible mode factory with template manager and 4-layer configuration hierarchy (CLI > Workspace > Project > User) following git-style interface patterns"
+      ]
     },
     {
       "name": "PromptPasta",

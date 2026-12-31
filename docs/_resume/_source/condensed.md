@@ -18,7 +18,7 @@
 ## Recent Projects
 
 {% for project in site.data.resume.projects limit:projects_limit %}
-**{% if project.url %}[{{ project.name }}]({{ project.url }}){% else %}{{ project.name }}{% endif %}**{% if project.startDate %} ({% if project.endDate %}{{ project.startDate | date: "%b %Y" }} - {{ project.endDate | date: "%b %Y" }}{% else %}{{ project.startDate | date: "%b %Y" }} - Present{% endif %}){% endif %} - {% if project.highlights.size > 0 %}{{ project.highlights[0] }}{% else %}{{ project.description }}{% endif %}
+**{% if project.url %}[{{ project.name }}]({{ project.url }}){% else %}{{ project.name }}{% endif %}**{% if project.startDate or project.endDate %} ({% include project-dates.html project=project %}){% endif %} - {% if project.highlights.size > 0 %}{{ project.highlights[0] }}{% else %}{{ project.description }}{% endif %}
 
 {% endfor %}
 

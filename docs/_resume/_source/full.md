@@ -39,7 +39,7 @@
 {% for project in site.data.resume.projects %}
 ### {% if project.url %}[{{ project.name }}]({{ project.url }}){% else %}{{ project.name }}{% endif %}
 {% if project.client %}{{ project.client }}
-{% endif %}{% include date-range.html startDate=project.startDate endDate=project.endDate parens=false %}{% if project.description %}
+{% endif %}{% include project-dates.html project=project %}{% if project.description %}
 
 {{ project.description }}{% endif %}{% if project.highlights and project.highlights.size > 0 %}
 {% for highlight in project.highlights %}
