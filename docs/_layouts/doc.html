@@ -3,6 +3,8 @@
 
 <head>
 	<meta charset="utf-8">
+	{% comment %}Pandoc would copy a color-scheme meta tag into the Word and ODT files.{% endcomment %}
+	<style>:root { color-scheme: light only; }</style>
 	<title>{{ page.title }}</title>
 </head>
 

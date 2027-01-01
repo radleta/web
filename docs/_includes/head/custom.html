@@ -1,3 +1,7 @@
+{% comment %}The theme also renders HTML copies of the downloadable Markdown files.{% endcomment %}
+{% if page.url contains '/assets/downloads/' %}
+  <meta name="color-scheme" content="light only">
+{% endif %}
 <!-- start custom head snippets -->
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Notes" href="{{ '/feed/notes.xml' | relative_url }}">
 <!-- end custom head snippets -->
