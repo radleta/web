@@ -115,16 +115,16 @@ Ubuntu, HAProxy, MSMQ, Event-Driven Architecture, .NET Web Services,
 .NET Remoting, BizTalk, Commerce Server, Classic ASP
 
 **Data Management**: SQL Server, T-SQL, PostgreSQL, MySQL, DynamoDB,
-Redis, Elasticsearch, OpenSearch, Couchbase, Lucene, Solr, Neo4j,
-Oracle, InfluxDB, AWS ElastiCache, AWS Redshift, AWS CloudSearch, Data
-Migration, Data Validation
+Redis, Elasticsearch, OpenSearch, Couchbase, Lucene, Solr, Oracle, AWS
+ElastiCache, AWS Redshift, AWS CloudSearch, Data Migration, Data
+Validation
 
 **Cloud & Infrastructure**: AWS, AWS Lambda, AWS S3, AWS CloudFront, AWS
 Elastic Beanstalk, AWS DynamoDB, AWS CloudWatch, AWS SES, AWS Route 53,
 AWS WAF, AWS EC2, AWS SNS, AWS EMR, AWS DataSync, Azure, Azure DevOps,
 CI/CD Pipelines, Git, GitHub, Jenkins, Bitbucket, Ansible, DevOps, Build
-Automation, CruiseControl.NET, MSBuild, NAnt, Web Deploy, Infrastructure
-Management, Nagios, NagiosXI, Kinesis
+Automation, CruiseControl.NET, MSBuild, NAnt, Infrastructure Management,
+Nagios, NagiosXI, Kinesis
 
 **Architecture & Performance**: Software Architecture, Enterprise
 Architecture, Enterprise Systems Design, Event-Driven Architecture,
