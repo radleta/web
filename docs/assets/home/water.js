@@ -53,14 +53,44 @@ export const Water = (() => {
     [118, 236, 255],
     [236, 254, 255],
   ];
+  // Painting happens in pixels. Both pages sample the same colors once
+  // per frame and keep the light map and motion clock across mode changes.
+  const appearance = matchMedia('screen and (prefers-color-scheme: dark)');
+  const porcelain = { pen: [21, 32, 44], stream: cobalt, charge };
+  const midnight = {
+    pen: [252, 252, 250],
+    stream: [
+      [20, 69, 135],
+      [32, 88, 165],
+      [49, 116, 202],
+      [84, 150, 237],
+      [131, 182, 255],
+      [151, 201, 255],
+      [173, 220, 255],
+      [191, 235, 255],
+      [240, 253, 255],
+    ],
+    charge: [
+      [22, 89, 171],
+      [25, 122, 211],
+      [42, 162, 247],
+      [90, 194, 255],
+      [134, 219, 255],
+      [168, 234, 255],
+      [196, 244, 255],
+      [224, 252, 255],
+      [250, 255, 255],
+    ],
+  };
+  const inks = () => (appearance.matches ? midnight : porcelain);
   const band = (value, r) => exp(-((value / r) ** 2));
-  function put(out, o, colors, q, a) {
-    out[o] = 21 + (colors[q] - 21) * a;
-    out[o + 1] = 32 + (colors[q + 1] - 32) * a;
-    out[o + 2] = 44 + (colors[q + 2] - 44) * a;
+  function put(out, o, colors, q, a, pen) {
+    out[o] = pen[0] + (colors[q] - pen[0]) * a;
+    out[o + 1] = pen[1] + (colors[q + 1] - pen[1]) * a;
+    out[o + 2] = pen[2] + (colors[q + 2] - pen[2]) * a;
   }
-  function dry(out, o, tint) {
-    put(out, o, cobalt[4], 0, tint);
+  function dry(out, o, tint, ink) {
+    put(out, o, ink.stream[4], 0, tint, ink.pen);
   }
   function palette(table, source, target, gain) {
     for (let i = 0; i < 256; i++) {
@@ -191,7 +221,7 @@ export const Water = (() => {
       shine = new Float32Array(count),
       current = new Float32Array(count);
     const stride = 2 * (count + 1);
-    function paint(out, frame) {
+    function paint(out, frame, ink = inks()) {
       if (!map) {
         const until = performance.now() + 5;
         while (performance.now() < until && !map) rows.next();
@@ -201,10 +231,10 @@ export const Water = (() => {
       const front = filling ? reach(flowTime) : 2;
       const breath = sin(0.81 * seconds + 0.33 * sin(0.31 * seconds));
       const turbulence = 1.1 + energy * 0.39 + 0.035 * breath;
-      palette(colors, cobalt, charge, energy);
+      palette(colors, ink.stream, ink.charge, energy);
       // No phase of the light map is visible on the dry signature.
       if (!map || flowTime <= 0) {
-        for (let i = 0; i < wet; i++) put(out, offset[i] * 4, colors, 128 << 2, tint[i] / 255);
+        for (let i = 0; i < wet; i++) put(out, offset[i] * 4, colors, 128 << 2, tint[i] / 255, ink.pen);
         return;
       }
       const phase = 2 * PI * travel;
@@ -228,7 +258,7 @@ export const Water = (() => {
         const gap = front - contact[i];
         const o = offset[i] * 4;
         if (gap <= -0.005) {
-          put(out, o, colors, 128 << 2, tint[i] / 255);
+          put(out, o, colors, 128 << 2, tint[i] / 255, ink.pen);
           continue;
         }
         const t = at[i] * count,
@@ -269,10 +299,10 @@ export const Water = (() => {
         }
         const tone = 0.5 + depth * (value - 0.5) * (0.86 + energy * 0.2 + 0.028 * breath) + lip;
         const q = min(255, max(0, (128 + (tone - 0.5) * 255) | 0)) << 2;
-        put(out, o, colors, q, (tint[i] / 255) * (1 - depth * occlusion[i]));
+        put(out, o, colors, q, (tint[i] / 255) * (1 - depth * occlusion[i]), ink.pen);
       }
     }
     return paint;
   }
-  return { create, settled, dry };
+  return { create, settled, dry, inks, appearance };
 })();

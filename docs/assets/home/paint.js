@@ -151,15 +151,16 @@ export const Paint = (() => {
     function still() {
       const { ink, stemData } = Strokes.masks(svg, dpi);
       const pixels = ink.data;
+      const colors = Water.inks();
       for (let i = 0; i < pixels.length; i += 4) {
         const alpha = pixels[i + 3],
           over = stemData[i + 3];
         if (!alpha && !over) continue;
-        // The dark stem is the last stroke, above the blue return.
+        // The stem is the last stroke, above the blue return.
         const under = alpha * (1 - over / 255);
         pixels[i + 3] = floor(under + over);
         if (over) pixels[i] = (255 * under) / (under + over);
-        Water.dry(pixels, i, pixels[i] / 255);
+        Water.dry(pixels, i, pixels[i] / 255, colors);
       }
       canvas.getContext('2d').putImageData(ink, 0, 0);
     }
@@ -179,7 +180,7 @@ export const Paint = (() => {
     const water = Water.create(plate),
       warp = displacement(plate);
     const src = still.data;
-    for (let i = 0; i < count; i++) Water.dry(src, offset[i] * 4, 0);
+    let previousInks;
     function bloom(energy) {
       if (energy < 0.035) {
         light.style.opacity = 0;
@@ -202,6 +203,12 @@ export const Paint = (() => {
     let written = false;
     return (frame) => {
       const { seconds, energy, pointer, pulses } = frame;
+      const colors = Water.inks();
+      if (previousInks !== colors) {
+        // The pen pixels remain in the backing image between water frames.
+        for (let i = 0; i < count; i++) Water.dry(src, offset[i] * 4, 0, colors);
+        previousInks = colors;
+      }
       if (!written || seconds < 2.24) {
         plate.prepare(seconds);
         for (let i = 0; i < count; i++) {
@@ -210,7 +217,7 @@ export const Paint = (() => {
         }
         written = seconds >= 2.24;
       }
-      water(src, frame);
+      water(src, frame, colors);
       if (energy > 0.001 || pulses.length || pointer.strength > 0.001) {
         warp(src, bent.data, frame);
         ctx.putImageData(bent, 0, 0);

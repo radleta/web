@@ -1,10 +1,16 @@
 ---
 ---
+{% comment %}Keep the standalone chart experiments on their original white paper.{% endcomment %}
+{% assign fixed_paper = '/resume/infographic /resume/timeline /resume/timeline_visjs /vite-react-test' | split: ' ' %}
 <!doctype html>
 <html lang="{{ site.locale | default: 'en' | replace: '_', '-' }}">
 <head>
   <meta charset="utf-8">
-  <meta name="color-scheme" content="light only">
+  {% if fixed_paper contains page.url %}
+    <meta name="color-scheme" content="light only">
+  {% else %}
+    <meta name="color-scheme" content="light dark">
+  {% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% if page.social_description %}
     {% include profile-meta.html %}
@@ -53,6 +59,9 @@
   {% else %}
     <link rel="stylesheet" href="{{ assets }}/journal.css">
   {% endif %}
+  {% unless fixed_paper contains page.url %}
+    <link rel="stylesheet" href="{{ assets }}/midnight.css" media="screen and (prefers-color-scheme: dark)">
+  {% endunless %}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

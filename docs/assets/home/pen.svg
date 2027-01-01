@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 196" fill="none">
   <title>Fountain pen and a stroke of cobalt ink</title>
+  <style>
+    @media screen and (prefers-color-scheme: dark) {
+      [fill="#1857c8" i] { fill: #83b6ff }
+      [fill="#15202c"] { fill: #e5eefb }
+      [stroke="#15202c"] { stroke: #e5eefb }
+      [fill="#fbfbfa"] { fill: #192c45 }
+      [stroke="#fbfbfa"] { stroke: #192c45 }
+      [fill="#cfdbed"] { fill: #3b5880 }
+    }
+  </style>
   <!-- The line comes back to the nib after a broad turn and a finer upstroke. -->
   <g fill="#1857C8">
     <path d="M4 167C47 151 91 124 92 137C93 144 32 178 52 177C77 176 127 131 131 141C134 146 112 157 114 160C115 163 137 149 154 149C135 151 118 165 112 163C104 161 129 143 124 144C108 148 68 184 48 181C30 178 86 142 85 139C82 137 41 155 4 167Z"/>

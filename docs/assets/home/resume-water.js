@@ -153,7 +153,13 @@ function prepare() {
   let paint,
     seconds = 0;
   const frame = { travel: 0.22, seconds: 0, flowTime: Water.settled, energy: 0 };
-  return (dt) => {
+  function repaint() {
+    if (!paint || !frame.seconds) return;
+    paint(frame);
+    ctx.putImageData(image, area.x * scale, area.y * scale);
+    falls(ctx, frame.seconds);
+  }
+  function advance(dt) {
     // Prepare the water over several frames. Pause stops setup as well.
     if (!paint) {
       const until = performance.now() + 4;
@@ -172,10 +178,9 @@ function prepare() {
     frame.seconds = seconds;
     const breath = Math.sin(0.81 * frame.seconds + 0.33 * Math.sin(0.31 * frame.seconds));
     frame.travel = (frame.travel + elapsed * (0.054 + 0.006 * breath)) % 1;
-    paint(frame);
-    ctx.putImageData(image, area.x * scale, area.y * scale);
-    falls(ctx, frame.seconds);
-  };
+    repaint();
+  }
+  return { advance, repaint };
 }
 
 function start() {
@@ -195,7 +200,7 @@ function start() {
     const elapsed = last === undefined ? 0 : (now - last) / 1000;
     if (last === undefined || elapsed >= 0.015) {
       last = now;
-      render(Math.min(0.1, elapsed));
+      render.advance(Math.min(0.1, elapsed));
     }
     request = requestAnimationFrame(tick);
   }
@@ -229,6 +234,9 @@ function start() {
   });
   document.addEventListener('visibilitychange', sync);
   printMedia.addEventListener('change', sync);
+  // The water can be paused mid-stream. Recolor just that frame without
+  // advancing the plane or starting a second animation loop.
+  Water.appearance.addEventListener('change', () => render?.repaint());
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();

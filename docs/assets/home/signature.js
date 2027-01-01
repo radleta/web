@@ -255,6 +255,12 @@ function start() {
       /* Remember the choice for this page when storage is unavailable. */
     }
   });
+  // Repaint even a frozen ripple. Leave an uninitialized or unavailable
+  // canvas alone so the CSS-colored SVG continues to cover those cases.
+  Water.appearance.addEventListener('change', () => {
+    if (renderer) draw();
+    else if (paint && renderer !== null) paint.still();
+  });
   reduced.addEventListener('change', () => play(!reduced.matches && !paused));
   window.addEventListener('pointermove', track, { passive: true });
   root.addEventListener('pointerleave', release);

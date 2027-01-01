@@ -1,0 +1,142 @@
+/* site.html loads this sheet only on dark screens. Preserve the paper
+   drawn inside the folio, book, and folder, including their ink marks. */
+:root {
+  color-scheme: dark;
+  --paper: #111e2c;
+  --ink: #fcfcfa;
+  --copy: #d3dfed;
+  --muted: #aabcce;
+  --rule: #394e64;
+  --link: #98c4ff;
+  --blue: #83b6ff;
+  --wash: #192b3d;
+}
+.skip-link,
+#motion:hover {
+  background: #20354b;
+}
+:is(#ink, .autograph) path[fill='#15202C'] {
+  fill: var(--ink);
+}
+:is(#ink, .autograph) path[fill='#1857C8'] {
+  fill: var(--blue);
+}
+
+/* Home */
+.personal em,
+.about em,
+.feature h2 .arrow {
+  color: var(--blue);
+}
+.photo img,
+.portrait-image {
+  mix-blend-mode: normal;
+}
+#recent {
+  background: var(--wash);
+}
+.notes time {
+  color: var(--muted);
+}
+#recent li,
+#recent ol {
+  border-color: var(--rule);
+}
+#recent li::before,
+#recent li:first-child::after,
+.articles header::before {
+  background: var(--rule);
+}
+.feature {
+  background: linear-gradient(105deg, #182e45, #1b3651 55%, #284667);
+}
+.feature nav a {
+  text-decoration-color: #98c4ff66;
+}
+.sheet {
+  --ink: #15202c;
+  --link: #214a94;
+  background: #f2f6fc;
+}
+
+/* The original photograph fades into light paper. Frame it in the dark
+   edition and let the brush break the edge of the portrait. */
+.portrait-image img {
+  mask-image: none;
+  clip-path: ellipse(35% 49% at 50% 54%);
+}
+.brush path:first-child {
+  fill: var(--paper);
+}
+.brush path:nth-child(2) {
+  fill: var(--copy);
+}
+.brush [fill='#1857c8'],
+.sketch > [fill='#1857c8'] {
+  fill: var(--blue);
+}
+.brush g,
+.plane [stroke='#1857c8'] {
+  stroke: var(--blue);
+}
+.practice::before {
+  background: var(--wash);
+}
+
+/* Notes, posts, and reading editions */
+.story-copy :is(strong, b) {
+  color: var(--ink);
+}
+.story-copy :is(blockquote, .dnote__takeaway, .notice, pre) {
+  background: var(--wash);
+  border-color: #7198c9;
+}
+
+/* The Resume illustration sits above an already dark timeline. */
+main {
+  --cobalt: var(--blue);
+}
+.actions .open-viewer {
+  background: #94c0ff;
+  color: #091828;
+}
+.actions .open-viewer:hover {
+  background: #b6d5ff;
+}
+.book-scene {
+  background: radial-gradient(ellipse closest-side at 56% 59%, #244465aa, transparent);
+}
+.pop-up #binding stop:first-child {
+  stop-color: #5e81ac;
+}
+.pop-up .flight,
+.pop-up [stroke='#2f61a5'] {
+  stroke: #83b6ff;
+}
+.screening {
+  --night: #0b1622;
+  --glow: #193558;
+}
+.spot :is([stroke='#254973'], [stroke='#123255'], [stroke='#194977'], [stroke='#103963']) {
+  stroke: var(--copy);
+}
+.spot [stroke='#2657a6'] {
+  stroke: var(--blue);
+}
+.spot [stroke='#bfd3eb'] {
+  stroke: #395b84;
+}
+.spot [fill='#d8e9ff'] {
+  fill: var(--paper);
+}
+.spot [fill='#1857c8'] {
+  fill: var(--blue);
+}
+.file-row a:first-child {
+  color: #a3ccff;
+  background: #172f49;
+  border-color: #607fa1;
+}
+.file-row a:first-child:hover {
+  background: #203e60;
+}

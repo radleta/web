@@ -1130,6 +1130,10 @@ h1 {
 }
 
 @media print {
+  :root {
+    color-scheme: light only;
+    --paper: white;
+  }
   #motion,
   #skip,
   #veil,
