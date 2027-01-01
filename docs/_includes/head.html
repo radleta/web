@@ -1,0 +1,18 @@
+{% comment %}
+  Jekyll renders the downloadable Markdown through the theme's default layout.
+  Its head/custom.html hook runs after styles and scripts. Declare the paper
+  here so these plain reading copies are protected from the first paint.
+  The designed pages have their own head in _layouts/site.html.
+{% endcomment %}
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% include seo.html locale=include.locale %}
+{% unless site.atom_feed.hide %}
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }} Feed" href="{{ site.atom_feed.path | default: '/feed.xml' | relative_url }}">
+{% endunless %}
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% assign icons = 'https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@latest/css/all.min.css' %}
+<link rel="preload" href="{{ icons }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="{{ icons }}"></noscript>
